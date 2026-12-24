@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entretejidas — Accesorios en Macramé & Piedras Naturales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-oscuro: #0B2B1C;
+      --verde-musgo: #163E2A;
+      --mostaza: #D4A017;
+      --mostaza-suave: #E3B63D;
+      --crema: #F7F3E9;
+      --crema-card: #FFFDF8;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--crema);
+      color: #1F2D24;
+    }
+    .font-fairy { font-family: 'Cormorant Garamond', serif; }
+    .bg-verde { background-color: var(--verde-oscuro); }
+    .bg-musgo { background-color: var(--verde-musgo); }
+    .bg-mostaza { background-color: var(--mostaza); }
+    .hover\:bg-mostaza-suave:hover { background-color: var(--mostaza-suave); }
+    .text-mostaza { color: var(--mostaza); }
+    .text-verde { color: var(--verde-oscuro); }
+    .border-mostaza { border-color: var(--mostaza); }
+    .border-verde { border-color: var(--verde-oscuro); }
+    .hidden-view { display: none !important; }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 160, 23, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(212, 160, 23, 0.14), transparent 40%),
+        linear-gradient(135deg, #071E13 0%, #0B2B1C 55%, #163E2A 100%);
+    }
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: #E3B63D;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR DE ANUNCIO -->
+  <div id="promo-bar" class="bg-mostaza text-[#0B2B1C] text-xs font-semibold text-center py-2 px-4 tracking-wide">
+    ✨ Hecho a mano en Capital, San Juan · Compra mínima $16.000 · Envíos a todo el país ✨
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-verde text-[#F7F3E9] sticky top-0 z-40 shadow-md border-b border-[#D4A017]/30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- LOGO (3 clics abren Panel Dueño) -->
+      <button id="brand-logo-btn" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="h-11 w-11 rounded-full bg-[#163E2A] border border-mostaza/60 flex items-center justify-center text-xl shadow-inner group-hover:scale-105 transition">
+          <img src="logo.png" alt="Entretejidas" class="h-full w-full object-cover rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span style="display:none;" class="items-center justify-center text-mostaza text-lg">🧵</span>
+        </div>
+        <div>
+          <span class="font-fairy text-2xl sm:text-3xl font-bold tracking-wide text-mostaza leading-none block">Entretejidas</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-[#F7F3E9]/80 block mt-0.5">Bosque & Macramé</span>
+        </div>
+      </button>
+
+      <!-- NAVEGACIÓN DESKTOP -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#F7F3E9]/90">
+        <a href="#catalogo" class="hover:text-mostaza transition">Catálogo</a>
+        <a href="#ofertas" class="hover:text-mostaza transition">Ofertas</a>
+        <a href="#historia" class="hover:text-mostaza transition">Historia</a>
+        <a href="#piedras" class="hover:text-mostaza transition">Piedras</a>
+        <a href="#cuidados" class="hover:text-mostaza transition">Cuidados</a>
+        <a href="#faq" class="hover:text-mostaza transition">Preguntas</a>
+      </nav>
+
+      <!-- ACCIONES: FAVORITOS Y CARRITO -->
+      <div class="flex items-center gap-2">
+        <button onclick="openWishlistModal()" title="Lista de deseos" class="relative h-10 w-10 rounded-full bg-[#163E2A] hover:bg-[#1f5238] border border-mostaza/40 flex items-center justify-center transition">
+          <span class="text-base">🤍</span>
+          <span id="wish-count" class="hidden absolute -top-1 -right-1 bg-mostaza text-[#0B2B1C] text-[10px] font-bold h-4 min-w-[16px] px-1 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button onclick="openCartModal()" class="relative h-10 px-3.5 rounded-full bg-mostaza hover:bg-mostaza-suave text-[#0B2B1C] text-xs font-bold flex items-center gap-1.5 transition shadow">
+          <span>🛍️</span>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cart-count" class="bg-[#0B2B1C] text-mostaza text-[10px] font-bold h-4 min-w-[16px] px-1 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= VISTA CLIENTE ================= -->
+  <main id="view-client" class="flex-1">
+
+    <!-- HERO / BANNER -->
+    <section class="hero-bg text-[#F7F3E9] relative overflow-hidden py-16 sm:py-24 px-4">
+      <div class="sparkle-dot w-2 h-2 top-12 left-[12%]"></div>
+      <div class="sparkle-dot w-1.5 h-1.5 top-28 right-[18%]"></div>
+      <div class="sparkle-dot w-2.5 h-2.5 bottom-16 left-[25%]"></div>
+      <div class="sparkle-dot w-1.5 h-1.5 bottom-24 right-[10%]"></div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-mostaza font-semibold mb-3">✦ Hecho a mano con magia & naturaleza ✦</p>
+        <h1 class="font-fairy text-5xl sm:text-7xl font-bold leading-tight text-[#FFFDF8]">
+          Pequeños amuletos tejidos <span class="italic text-mostaza">para tu historia</span>
+        </h1>
+        <p class="mt-5 text-sm sm:text-base text-[#F7F3E9]/85 max-w-2xl mx-auto leading-relaxed">
+          Pulseras, collares y dijes en macramé artesanal con piedras naturales y perlas. Cada pieza se teje a pedido desde Capital, San Juan, Argentina.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#catalogo" class="px-7 py-3 rounded-full bg-mostaza hover:bg-mostaza-suave text-[#0B2B1C] font-bold text-sm shadow-lg transition">Explorar el catálogo</a>
+          <a id="hero-wa-btn" target="_blank" href="https://wa.me/5492645298031?text=Hola%20Entretejidas!%20Quiero%20personalizar%20un%20accesorio" class="px-7 py-3 rounded-full border border-mostaza/70 hover:bg-mostaza/15 text-[#FFFDF8] font-semibold text-sm transition">Personalizá el tuyo ✨</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS RÁPIDOS -->
+    <section class="bg-[#163E2A] text-[#F7F3E9] py-4 px-4 border-b border-mostaza/20">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs sm:text-sm">
+        <div>🌿 <b>Hecho a mano</b> en San Juan</div>
+        <div>🧵 <b>Elegí tu color</b> de hilo</div>
+        <div>💛 <b>Mínimo $16.000</b> por pedido</div>
+        <div>📦 <b>Envíos</b> a todo el país</div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO PRINCIPAL -->
+    <section id="catalogo" class="max-w-6xl mx-auto px-4 py-12 sm:py-16">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-mostaza font-bold">✦ Nuestras Creaciones ✦</span>
+        <h2 class="font-fairy text-4xl sm:text-5xl font-bold text-verde mt-1">El rincón mágico</h2>
+        <p class="text-sm text-[#4B5D51] mt-2">Tocá cualquier producto para ver la foto completa, elegir el color de hilo y sumar al carrito.</p>
+      </div>
+
+      <!-- FILTRO DE CATEGORÍAS (100% EDITABLES) -->
+      <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 mb-8"></div>
+
+      <!-- GRILLA DE PRODUCTOS -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- EL BAÚL DE LAS OFERTAS -->
+    <section id="ofertas" class="bg-verde text-[#F7F3E9] py-14 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-mostaza font-bold">✦ Promos del mes ✦</span>
+            <h2 class="font-fairy text-4xl sm:text-5xl font-bold text-[#FFFDF8] mt-1">El baúl de las ofertas</h2>
+          </div>
+          <p id="promo-text-display" class="text-sm text-[#F7F3E9]/80 max-w-md">
+            Combos especiales y descuentos por tiempo limitado. Consultá por tarjetas de regalo para regalar magia.
+          </p>
+        </div>
+        <div id="offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- NUESTRA HISTORIA -->
+    <section id="historia" class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8 items-center">
+      <div class="bg-[#0B2B1C] rounded-3xl p-8 text-[#F7F3E9] shadow-lg relative overflow-hidden">
+        <span class="text-xs uppercase tracking-[0.25em] text-mostaza font-bold">✦ Un poquito de magia ✦</span>
+        <h2 class="font-fairy text-4xl font-bold text-[#FFFDF8] mt-2">Nuestra historia</h2>
+        <p id="story-text-display" class="text-sm sm:text-base text-[#F7F3E9]/85 mt-4 leading-relaxed">
+          Entretejidas nació del amor por los nudos pacientes, los hilos suaves y la energía de la naturaleza. Cada pulsera, collar o amuleto se teje a mano en Capital, San Juan, cuidando cada detalle para que lleves con vos una pieza única, delicada y hecha con intención.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm">
+          <div class="text-2xl mb-2">🎁</div>
+          <h3 class="font-fairy text-2xl font-bold text-verde">Regalos & Combos</h3>
+          <p class="text-xs text-[#4B5D51] mt-1">Sets listos para regalar y <b>tarjetas de regalo</b> con el monto que elijas.</p>
+        </div>
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm">
+          <div class="text-2xl mb-2">✨</div>
+          <h3 class="font-fairy text-2xl font-bold text-verde">Personalizá el tuyo</h3>
+          <p class="text-xs text-[#4B5D51] mt-1">Elegí color de hilo y consultanos por WhatsApp para cambiar el color de las perlas.</p>
+        </div>
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm">
+          <div class="text-2xl mb-2">🌿</div>
+          <h3 class="font-fairy text-2xl font-bold text-verde">Más vendidos</h3>
+          <p class="text-xs text-[#4B5D51] mt-1">Los favoritos de nuestras clientas, siempre listos para tejer en tus tonos.</p>
+        </div>
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm">
+          <div class="text-2xl mb-2">🌙</div>
+          <h3 class="font-fairy text-2xl font-bold text-verde">Nuevos ingresos</h3>
+          <p class="text-xs text-[#4B5D51] mt-1">Creaciones de temporada inspiradas en el bosque, flores y cristales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNIFICADO DE LAS PIEDRAS & CUIDADOS -->
+    <section id="piedras" class="bg-[#EFE9DA] py-14 px-4 border-y border-[#D4A017]/20">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-mostaza font-bold">✦ Tesoros del bosque ✦</span>
+          <h2 class="font-fairy text-4xl font-bold text-verde mt-1 mb-5">Significado de las piedras</h2>
+          <div class="space-y-3 text-sm">
+            <div class="bg-[#FFFDF8] p-4 rounded-xl border border-[#D4A017]/25"><b class="text-verde">Cuarzo cristal:</b> Armonía, claridad y energía renovada.</div>
+            <div class="bg-[#FFFDF8] p-4 rounded-xl border border-[#D4A017]/25"><b class="text-verde">Amatista:</b> Calma, intuición y descanso sereno.</div>
+            <div class="bg-[#FFFDF8] p-4 rounded-xl border border-[#D4A017]/25"><b class="text-verde">Ojo de tigre:</b> Protección, confianza y fuerza interior.</div>
+            <div class="bg-[#FFFDF8] p-4 rounded-xl border border-[#D4A017]/25"><b class="text-verde">Labradorita:</b> Magia, transformación y creatividad.</div>
+          </div>
+        </div>
+        <div id="cuidados">
+          <span class="text-xs uppercase tracking-[0.25em] text-mostaza font-bold">✦ Mimos para tus piezas ✦</span>
+          <h2 class="font-fairy text-4xl font-bold text-verde mt-1 mb-5">Cuidados del macramé</h2>
+          <ul class="space-y-3 text-sm bg-[#FFFDF8] p-6 rounded-2xl border border-[#D4A017]/25 shadow-sm">
+            <li>💧 Evitá mojarlos en la pileta, mar o ducha prolongada para cuidar los hilos y perlas.</li>
+            <li>🌸 Guardalos en un lugar seco y separados de perfumes o cremas.</li>
+            <li>🧼 Si necesitás limpiarlos, hacelo suavemente con un paño húmedo y secado a la sombra.</li>
+            <li>☀️ Las piedras naturales agradecen un rato de luz suave para conservar su brillo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES & OPINIONES -->
+    <section id="faq" class="max-w-5xl mx-auto px-4 py-14">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-mostaza font-bold">✦ Dudas comunes ✦</span>
+        <h2 class="font-fairy text-4xl sm:text-5xl font-bold text-verde mt-1">Preguntas frecuentes</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/25 shadow-sm">
+          <h3 class="font-bold text-verde mb-1">¿Cuál es el mínimo de compra?</h3>
+          <p class="text-[#4B5D51]">El monto mínimo de compra es de <b>$16.000</b>. Podés combinar varios productos hasta alcanzarlo.</p>
+        </div>
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/25 shadow-sm">
+          <h3 class="font-bold text-verde mb-1">¿Cuáles son los medios de pago?</h3>
+          <p class="text-[#4B5D51]">Podés abonar una seña por <b>Mercado Pago</b> y el resto en efectivo al retirar, o pagar el total por Mercado Pago.</p>
+        </div>
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/25 shadow-sm">
+          <h3 class="font-bold text-verde mb-1">¿Cómo hacen las entregas y envíos?</h3>
+          <p class="text-[#4B5D51]">Retiro por Capital, San Juan (dirección por privado), Uber, entregas personales por zona, envíos a otras provincias y consultas internacionales.</p>
+        </div>
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/25 shadow-sm">
+          <h3 class="font-bold text-verde mb-1">¿Puedo cambiar el color de las perlas?</h3>
+          <p class="text-[#4B5D51]">¡Sí! El color del hilo lo elegís en el producto, y para cambiar las perlas nos escribís por WhatsApp para ver el stock disponible.</p>
+        </div>
+      </div>
+
+      <!-- OPINIONES -->
+      <div class="mt-12">
+        <h3 class="font-fairy text-3xl font-bold text-verde text-center mb-5">Opiniones de quienes ya tienen su amuleto ✨</h3>
+        <div id="reviews-grid" class="grid sm:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-verde text-[#F7F3E9] py-10 px-4 border-t-4 border-mostaza">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <span class="font-fairy text-3xl font-bold text-mostaza">Entretejidas</span>
+        <p class="text-xs text-[#F7F3E9]/75 mt-1">Capital, San Juan, Argentina · Accesorios hechos a mano</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
+        <a id="footer-wa" target="_blank" href="https://wa.me/5492645298031" class="hover:text-mostaza transition">💬 WhatsApp: +54 9 2645 29-8031</a>
+        <a id="footer-ig" target="_blank" href="https://instagram.com/entretejidas.sj" class="hover:text-mostaza transition">📸 @entretejidas.sj</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a id="floating-wa" target="_blank" href="https://wa.me/5492645298031?text=Hola%20Entretejidas!%20Tengo%20una%20consulta" class="fixed bottom-5 right-5 z-40 h-14 w-14 rounded-full bg-[#25D366] hover:scale-105 text-white shadow-xl flex items-center justify-center text-2xl transition" title="Escribinos por WhatsApp">
+    💬
+  </a>
+
+  <!-- ================= MODAL DETALLE DE PRODUCTO ================= -->
+  <div id="product-modal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
+    <div class="bg-[#FFFDF8] rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-t-4 border-mostaza relative">
+      <button onclick="closeProductModal()" class="absolute top-3 right-3 z-10 h-9 w-9 rounded-full bg-verde text-mostaza font-bold text-lg flex items-center justify-center shadow">✕</button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CARRITO ================= -->
+  <div id="cart-modal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeCartModal()">
+    <div class="bg-[#FFFDF8] rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border-t-4 border-mostaza p-6 relative">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-fairy text-3xl font-bold text-verde">Tu carrito ✨</h3>
+        <button onclick="closeCartModal()" class="h-8 w-8 rounded-full bg-verde/10 text-verde font-bold">✕</button>
+      </div>
+      <div id="cart-items-list" class="space-y-3 mb-4"></div>
+
+      <div id="cart-min-warning" class="hidden bg-amber-100 border border-amber-400 text-amber-900 text-xs font-semibold p-3 rounded-xl mb-4"></div>
+
+      <div class="border-t border-[#D4A017]/30 pt-4 space-y-3">
+        <div>
+          <label class="text-xs font-bold text-verde block mb-1">Forma de pago</label>
+          <select id="cart-payment" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm bg-white">
+            <option value="Seña por Mercado Pago + resto en efectivo">Seña por Mercado Pago + resto en efectivo</option>
+            <option value="Total por Mercado Pago">Total por Mercado Pago</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-verde block mb-1">Entrega / Envío</label>
+          <select id="cart-shipping" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm bg-white">
+            <option value="Retiro por Capital, San Juan (dirección por privado)">Retiro por Capital, San Juan (dirección por privado)</option>
+            <option value="Envío por Uber">Envío por Uber</option>
+            <option value="Entrega personal (costo según zona)">Entrega personal (costo según zona)</option>
+            <option value="Envío a otra provincia">Envío a otra provincia</option>
+            <option value="Consulta por envío internacional">Consulta por envío internacional</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between text-lg font-bold text-verde pt-2">
+          <span>Total:</span>
+          <span id="cart-total">$0</span>
+        </div>
+        <button id="cart-send-btn" onclick="sendCartToWhatsApp()" class="w-full py-3 rounded-full bg-mostaza hover:bg-mostaza-suave text-[#0B2B1C] font-bold text-sm shadow transition disabled:opacity-40 disabled:cursor-not-allowed">
+          Enviar pedido por WhatsApp 💬
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL FAVORITOS ================= -->
+  <div id="wish-modal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeWishlistModal()">
+    <div class="bg-[#FFFDF8] rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto shadow-2xl border-t-4 border-mostaza p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-fairy text-3xl font-bold text-verde">Lista de deseos 🤍</h3>
+        <button onclick="closeWishlistModal()" class="h-8 w-8 rounded-full bg-verde/10 text-verde font-bold">✕</button>
+      </div>
+      <div id="wish-items-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL LOGIN DUEÑO ================= -->
+  <div id="login-modal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF8] rounded-3xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-mostaza">
+      <h3 class="font-fairy text-3xl font-bold text-verde mb-1">Panel Entretejidas</h3>
+      <p class="text-xs text-[#4B5D51] mb-4">Ingresá tu clave (por defecto: <b>entretejidas2026</b>)</p>
+      <input id="owner-pass-input" type="password" placeholder="Contraseña" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm mb-2" />
+      <p id="login-error" class="text-xs text-red-600 mb-3 hidden">Contraseña incorrecta.</p>
+      <div class="flex gap-2 justify-end">
+        <button onclick="closeOwnerLogin()" class="px-4 py-2 rounded-full text-sm text-zinc-600">Cancelar</button>
+        <button onclick="verifyOwnerLogin()" class="px-5 py-2 rounded-full text-sm font-bold bg-verde text-mostaza">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PANEL ADMINISTRADOR (MÓVIL-FRIENDLY) ================= -->
+  <main id="view-owner" class="flex-1 hidden-view max-w-5xl w-full mx-auto px-4 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-verde text-[#F7F3E9] p-5 rounded-2xl">
+      <div>
+        <h2 class="font-fairy text-3xl font-bold text-mostaza">Panel Administrador</h2>
+        <p class="text-xs text-[#F7F3E9]/80">Los cambios se guardan y se actualizan en vivo.</p>
+      </div>
+      <button onclick="exitOwnerPanel()" class="px-4 py-2 rounded-full bg-mostaza text-[#0B2B1C] font-bold text-xs">← Volver a la tienda</button>
+    </div>
+
+    <!-- PESTAÑAS -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button onclick="switchOwnerTab('products')" class="owner-tab px-4 py-2 rounded-full bg-verde text-mostaza text-xs font-bold">Productos</button>
+      <button onclick="switchOwnerTab('categories')" class="owner-tab px-4 py-2 rounded-full bg-white text-verde border border-verde/20 text-xs font-bold">Categorías</button>
+      <button onclick="switchOwnerTab('settings')" class="owner-tab px-4 py-2 rounded-full bg-white text-verde border border-verde/20 text-xs font-bold">Contacto & Promos</button>
+    </div>
+
+    <!-- TAB: PRODUCTOS -->
+    <section id="tab-products" class="owner-section space-y-6">
+      <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm">
+        <h3 id="prod-form-title" class="font-fairy text-2xl font-bold text-verde mb-3">Agregar Producto</h3>
+        <form onsubmit="saveProduct(event)" class="grid sm:grid-cols-2 gap-3">
+          <input type="hidden" id="prod-id" />
+          <input required id="prod-name" type="text" placeholder="Nombre (ej: Collar Aura Tejida)" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          <select required id="prod-cat" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm bg-white"></select>
+          <input required id="prod-price" type="number" placeholder="Precio ($)" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          <input id="prod-img" type="text" placeholder="URL de la foto (opcional)" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          <input id="prod-colors" type="text" placeholder="Colores de hilo separados por coma (ej: Verde bosque, Mostaza, Natural)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          <textarea id="prod-desc" rows="2" placeholder="Descripción del producto" class="sm:col-span-2 px-3 py-2 rounded-xl border border-zinc-300 text-sm"></textarea>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-verde">
+            <label class="flex items-center gap-1.5"><input type="checkbox" id="prod-offer" /> En oferta</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" id="prod-soldout" /> Agotado</label>
+          </div>
+          <div class="flex gap-2 justify-end">
+            <button id="prod-cancel-btn" type="button" onclick="cancelEditProduct()" class="hidden px-4 py-2 rounded-full bg-zinc-200 text-zinc-800 font-bold text-xs">Cancelar</button>
+            <button id="prod-submit-btn" type="submit" class="px-6 py-2 rounded-full bg-verde text-mostaza font-bold text-xs">Guardar Producto</button>
+          </div>
+        </form>
+      </div>
+      <div id="owner-products-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB: CATEGORÍAS -->
+    <section id="tab-categories" class="owner-section hidden space-y-6">
+      <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm">
+        <h3 class="font-fairy text-2xl font-bold text-verde mb-3">Crear Categoría</h3>
+        <form onsubmit="addCategory(event)" class="flex gap-2">
+          <input required id="cat-name" type="text" placeholder="Ej: Pequeños amuletos" class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+          <button type="submit" class="px-5 py-2 rounded-full bg-verde text-mostaza font-bold text-xs">Agregar</button>
+        </form>
+      </div>
+      <div id="owner-cats-list" class="space-y-2"></div>
+    </section>
+
+    <!-- TAB: CONTACTO & PROMOS -->
+    <section id="tab-settings" class="owner-section hidden">
+      <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm space-y-3">
+        <h3 class="font-fairy text-2xl font-bold text-verde">Contacto, Barra y Promos</h3>
+        <input id="set-wa" type="text" placeholder="WhatsApp (ej: 5492645298031)" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        <input id="set-ig" type="text" placeholder="Instagram sin @ (ej: entretejidas.sj)" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        <input id="set-bar" type="text" placeholder="Texto barra superior" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        <textarea id="set-promo" rows="2" placeholder="Texto sección ofertas" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm"></textarea>
+        <input id="set-pass" type="text" placeholder="Clave del panel dueño" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        <button onclick="saveSettings()" class="px-6 py-2.5 rounded-full bg-verde text-mostaza font-bold text-xs">Guardar configuración</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MIN_ORDER = 16000;
+    const STORAGE_KEY = 'entretejidas_store_v1';
+
+    const DEFAULT_DATA = {
+      settings: {
+        wa: '5492645298031',
+        ig: 'entretejidas.sj',
+        bar: '✨ Hecho a mano en Capital, San Juan · Compra mínima $16.000 · Envíos a todo el país ✨',
+        promoText: 'Combos especiales y descuentos por tiempo limitado. Consultá por tarjetas de regalo para regalar magia.',
+        pass: 'entretejidas2026'
+      },
+      categories: [
+        'El rincón de los collares',
+        'Pequeños amuletos',
+        'Tesoros del bosque',
+        'Creaciones especiales'
+      ],
+      products: [
+        {
+          id: 1,
+          name: 'Collar Aura Tejida',
+          cat: 'El rincón de los collares',
+          price: 18500,
+          img: '',
+          colors: ['Verde bosque', 'Mostaza', 'Natural'],
+          desc: 'Collar tejido a mano en macramé fino con piedra natural engarzada. Largo regulable.',
+          offer: false,
+          soldout: false
+        },
+        {
+          id: 2,
+          name: 'Pulsera Amuleto del Bosque',
+          cat: 'Pequeños amuletos',
+          price: 8500,
+          img: '',
+          colors: ['Verde oliva', 'Tierra', 'Dorado mostaza'],
+          desc: 'Pulsera delicada con nudo corredizo y detalle en perla natural.',
+          offer: true,
+          soldout: false
+        },
+        {
+          id: 3,
+          name: 'Dije Cristal de Luz',
+          cat: 'Tesoros del bosque',
+          price: 11000,
+          img: '',
+          colors: ['Crudo', 'Marrón cálido', 'Verde oscuro'],
+          desc: 'Dije artesanal con cuarzo natural envuelto en hilo encerado.',
+          offer: false,
+          soldout: false
+        }
+      ],
+      reviews: [
+        { name: 'Cami G.', text: '¡Hermoso el collar! Se nota todo el amor en cada nudo.' },
+        { name: 'Sofi M.', text: 'Pedí dos pulseras personalizadas y llegaron impecables.' },
+        { name: 'Valentina R.', text: 'La presentación es mágica, ideal para regalar.' }
+      ]
+    };
+
+    let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(DEFAULT_DATA);
+    let cart = JSON.parse(localStorage.getItem('entretejidas_cart') || '[]');
+    let wishlist = JSON.parse(localStorage.getItem('entretejidas_wish') || '[]');
+    let activeCat = 'Todas';
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderAll();
+    }
+
+    function formatARS(n) {
+      return '$' + Number(n || 0).toLocaleString('es-AR');
+    }
+
+    function renderAll() {
+      // Contacto y barra
+      document.getElementById('promo-bar').textContent = data.settings.bar;
+      document.getElementById('promo-text-display').textContent = data.settings.promoText;
+      const waBase = 'https://wa.me/' + data.settings.wa;
+      document.getElementById('floating-wa').href = waBase + '?text=' + encodeURIComponent('Hola Entretejidas! Tengo una consulta');
+      document.getElementById('hero-wa-btn').href = waBase + '?text=' + encodeURIComponent('Hola Entretejidas! Quiero personalizar un accesorio');
+      document.getElementById('footer-wa').href = waBase;
+      document.getElementById('footer-wa').textContent = '💬 WhatsApp: +' + data.settings.wa;
+      document.getElementById('footer-ig').href = 'https://instagram.com/' + data.settings.ig;
+      document.getElementById('footer-ig').textContent = '📸 @' + data.settings.ig;
+
+      // Categorías
+      const cats = ['Todas', ...(data.categories || [])];
+      document.getElementById('category-filters').innerHTML = cats.map(c => `
+        <button onclick="setCat('${c.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-full text-xs font-bold transition ${activeCat === c ? 'bg-verde text-mostaza shadow' : 'bg-[#FFFDF8] text-verde border border-[#D4A017]/40 hover:border-verde'}">${c}</button>
+      `).join('');
+
+      // Grilla de productos
+      const products = data.products || [];
+      const list = activeCat === 'Todas' ? products : products.filter(p => p.cat === activeCat);
+      document.getElementById('products-grid').innerHTML = list.length ? list.map(p => productCardHTML(p)).join('') : `<p class="col-span-full text-center text-sm text-[#4B5D51] py-8">Todavía no hay productos en esta categoría.</p>`;
+
+      // Ofertas
+      const offers = products.filter(p => p.offer);
+      document.getElementById('offers-grid').innerHTML = offers.length ? offers.map(p => productCardHTML(p, true)).join('') : `<p class="col-span-full text-sm text-[#F7F3E9]/70">Pronto sumaremos nuevas ofertas mágicas ✨</p>`;
+
+      // Opiniones
+      document.getElementById('reviews-grid').innerHTML = (data.reviews || []).map(r => `
+        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/25 shadow-sm text-sm">
+          <p class="italic text-[#4B5D51]">“${r.text}”</p>
+          <p class="font-bold text-verde mt-3">— ${r.name}</p>
+        </div>
+      `).join('');
+
+      // Contadores
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+      const wc = document.getElementById('wish-count');
+      wc.textContent = wishlist.length;
+      wc.classList.toggle('hidden', wishlist.length === 0);
+
+      // Panel dueño
+      renderOwner();
+    }
+
+    function productCardHTML(p, dark = false) {
+      const isFav = wishlist.includes(p.id);
+      return `
+        <div onclick="openProductModal(${p.id})" class="${dark ? 'bg-[#163E2A] text-[#F7F3E9] border-mostaza/30' : 'bg-[#FFFDF8] text-verde border-[#D4A017]/30'} rounded-3xl border overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer flex flex-col relative group">
+          ${p.offer ? `<span class="absolute top-3 left-3 z-10 bg-mostaza text-[#0B2B1C] text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Oferta</span>` : ''}
+          ${p.soldout ? `<span class="absolute top-3 right-12 z-10 bg-red-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Agotado</span>` : ''}
+          <button onclick="event.stopPropagation(); toggleWish(${p.id})" class="absolute top-3 right-3 z-10 h-8 w-8 rounded-full bg-white/90 text-sm flex items-center justify-center shadow">${isFav ? '💚' : '🤍'}</button>
+          <div class="h-56 w-full ${dark ? 'bg-[#071E13]' : 'bg-[#EFE9DA]'} flex items-center justify-center p-3 overflow-hidden">
+            ${p.img ? `<img src="${p.img}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />` : `<span class="text-5xl opacity-60">🌿</span>`}
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-mostaza">${p.cat}</span>
+            <h3 class="font-fairy text-2xl font-bold mt-1 leading-tight">${p.name}</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2">${p.desc || ''}</p>
+            <div class="mt-auto pt-4 flex items-center justify-between">
+              <span class="text-xl font-bold">${formatARS(p.price)}</span>
+              <span class="text-xs font-bold ${dark ? 'text-mostaza' : 'text-verde'} underline">Ver detalle →</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.setCat = (c) => { activeCat = c; renderAll(); };
+
+    // ========== MODAL DETALLE DE PRODUCTO ==========
+    window.openProductModal = function(id) {
+      const products = data.products || [];
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+
+      const colors = (p.colors && p.colors.length) ? p.colors : ['Consultar color'];
+      let related = products.filter(x => x.id !== id && x.cat === p.cat).slice(0, 3);
+      if (related.length < 3) {
+        related = [...related, ...products.filter(x => x.id !== id && !related.some(r => r.id === x.id)).slice(0, 3 - related.length)];
+      }
+
+      document.getElementById('product-modal-content').innerHTML = `
+        <div class="bg-[#0B2B1C] w-full flex items-center justify-center p-4 max-h-[50vh]">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" class="max-h-[44vh] w-auto object-contain rounded-xl" />` : `<span class="text-7xl py-10">🌿</span>`}
+        </div>
+        <div class="p-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-mostaza">${p.cat}</span>
+          <h3 class="font-fairy text-4xl font-bold text-verde mt-1">${p.name}</h3>
+          <p class="text-2xl font-bold text-verde mt-2">${formatARS(p.price)}</p>
+          <p class="text-sm text-[#4B5D51] mt-3 leading-relaxed">${p.desc || 'Pieza artesanal tejida a mano en Entretejidas.'}</p>
+
+          <div class="grid sm:grid-cols-2 gap-3 mt-5">
+            <div>
+              <label class="text-xs font-bold text-verde block mb-1">Color de hilo</label>
+              <select id="modal-color" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm bg-white">
+                ${colors.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-verde block mb-1">Cantidad</label>
+              <input id="modal-qty" type="number" min="1" value="1" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col sm:flex-row gap-2">
+            ${p.soldout
+              ? `<button disabled class="flex-1 py-3 rounded-full bg-zinc-300 text-zinc-600 font-bold text-sm">Agotado por el momento</button>`
+              : `<button onclick="addToCart(${p.id})" class="flex-1 py-3 rounded-full bg-verde hover:bg-[#163E2A] text-mostaza font-bold text-sm transition">Agregar al carrito 🛍️</button>`
+            }
+            <a target="_blank" href="https://wa.me/${data.settings.wa}?text=${encodeURIComponent('Hola! Me interesa ' + p.name + ' y quiero consultar para cambiar el color de las perlas.')}" class="px-5 py-3 rounded-full border border-verde text-verde hover:bg-verde/5 font-bold text-xs text-center flex items-center justify-center">Cambiar perlas por WA</a>
+          </div>
+
+          ${related.length ? `
+            <div class="border-t border-[#D4A017]/25 pt-5 mt-6">
+              <h4 class="font-fairy text-2xl font-bold text-verde mb-3">También te puede gustar</h4>
+              <div class="grid grid-cols-3 gap-2">
+                ${related.map(r => `
+                  <div onclick="openProductModal(${r.id})" class="bg-[#F7F3E9] rounded-xl p-2 cursor-pointer hover:border-mostaza border border-transparent text-center">
+                    <div class="h-16 flex items-center justify-center">${r.img ? `<img src="${r.img}" class="max-h-full object-contain rounded" />` : '🌿'}</div>
+                    <p class="text-[11px] font-bold text-verde mt-1 line-clamp-1">${r.name}</p>
+                    <p class="text-[11px] text-mostaza font-bold">${formatARS(r.price)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      document.getElementById('product-modal').classList.remove('hidden');
+    };
+    window.closeProductModal = () => document.getElementById('product-modal').classList.add('hidden');
+
+    // ========== CARRITO ==========
+    window.addToCart = function(id) {
+      const p = (data.products || []).find(x => x.id === id);
+      if (!p) return;
+      const color = document.getElementById('modal-color').value;
+      const qty = Math.max(1, Number(document.getElementById('modal-qty').value) || 1);
+      const existing = cart.find(i => i.id === id && i.color === color);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: p.id, name: p.name, price: p.price, color, qty });
+      localStorage.setItem('entretejidas_cart', JSON.stringify(cart));
+      closeProductModal();
+      renderAll();
+      openCartModal();
+    };
+
+    window.openCartModal = function() {
+      renderCart();
+      document.getElementById('cart-modal').classList.remove('hidden');
+    };
+    window.closeCartModal = () => document.getElementById('cart-modal').classList.add('hidden');
+
+    function renderCart() {
+      const listEl = document.getElementById('cart-items-list');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      listEl.innerHTML = cart.length ? cart.map((i, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-[#F7F3E9] p-3 rounded-xl text-sm">
+          <div>
+            <p class="font-bold text-verde">${i.name}</p>
+            <p class="text-xs text-[#4B5D51]">Color: ${i.color} · Cant: ${i.qty} · <b>${formatARS(i.price * i.qty)}</b></p>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="text-xs text-red-700 font-bold">Quitar</button>
+        </div>
+      `).join('') : `<p class="text-sm text-[#4B5D51] text-center py-4">Tu carrito está vacío.</p>`;
+
+      document.getElementById('cart-total').textContent = formatARS(total);
+      const warn = document.getElementById('cart-min-warning');
+      const btn = document.getElementById('cart-send-btn');
+      if (total > 0 && total < MIN_ORDER) {
+        warn.classList.remove('hidden');
+        warn.textContent = `Te faltan ${formatARS(MIN_ORDER - total)} para alcanzar el mínimo de compra de ${formatARS(MIN_ORDER)}.`;
+        btn.disabled = true;
+      } else if (total === 0) {
+        warn.classList.add('hidden');
+        btn.disabled = true;
+      } else {
+        warn.classList.add('hidden');
+        btn.disabled = false;
+      }
+    }
+
+    window.removeCartItem = function(idx) {
+      cart.splice(idx, 1);
+      localStorage.setItem('entretejidas_cart', JSON.stringify(cart));
+      renderCart();
+      renderAll();
+    };
+
+    window.sendCartToWhatsApp = function() {
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      if (total < MIN_ORDER) return;
+      const payment = document.getElementById('cart-payment').value;
+      const shipping = document.getElementById('cart-shipping').value;
+      let msg = `Hola Entretejidas! ✨ Quiero hacer este pedido:\n\n`;
+      cart.forEach(i => {
+        msg += `• ${i.qty}x ${i.name} (Hilo: ${i.color}) — ${formatARS(i.price * i.qty)}\n`;
+      });
+      msg += `\nTotal: *${formatARS(total)}*\n`;
+      msg += `Pago: ${payment}\n`;
+      msg += `Entrega: ${shipping}\n`;
+      window.open(`https://wa.me/${data.settings.wa}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    // ========== FAVORITOS ==========
+    window.toggleWish = function(id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+      else wishlist.push(id);
+      localStorage.setItem('entretejidas_wish', JSON.stringify(wishlist));
+      renderAll();
+    };
+    window.openWishlistModal = function() {
+      const favs = (data.products || []).filter(p => wishlist.includes(p.id));
+      document.getElementById('wish-items-list').innerHTML = favs.length ? favs.map(p => `
+        <div onclick="closeWishlistModal(); openProductModal(${p.id})" class="flex items-center justify-between bg-[#F7F3E9] p-3 rounded-xl cursor-pointer">
+          <div>
+            <p class="font-bold text-verde text-sm">${p.name}</p>
+            <p class="text-xs text-mostaza font-bold">${formatARS(p.price)}</p>
+          </div>
+          <span class="text-xs font-bold text-verde">Ver →</span>
+        </div>
+      `).join('') : `<p class="text-sm text-[#4B5D51] text-center py-4">Aún no guardaste favoritos.</p>`;
+      document.getElementById('wish-modal').classList.remove('hidden');
+    };
+    window.closeWishlistModal = () => document.getElementById('wish-modal').classList.add('hidden');
+
+    // ========== PANEL DUEÑO (3 clics en logo) ==========
+    let logoClicks = 0, logoTimer;
+    document.getElementById('brand-logo-btn').addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => logoClicks = 0, 1200);
+      if (logoClicks >= 3) {
+        logoClicks = 0;
+        document.getElementById('login-modal').classList.remove('hidden');
+      }
+    });
+    window.closeOwnerLogin = () => document.getElementById('login-modal').classList.add('hidden');
+    window.verifyOwnerLogin = function() {
+      if (document.getElementById('owner-pass-input').value === data.settings.pass) {
+        closeOwnerLogin();
+        document.getElementById('login-error').classList.add('hidden');
+        document.getElementById('view-client').classList.add('hidden-view');
+        document.getElementById('view-owner').classList.remove('hidden-view');
+        renderOwner();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    };
+    window.exitOwnerPanel = function() {
+      document.getElementById('view-owner').classList.add('hidden-view');
+      document.getElementById('view-client').classList.remove('hidden-view');
+    };
+    window.switchOwnerTab = function(tab) {
+      document.querySelectorAll('.owner-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+    };
+
+    function renderOwner() {
+      const catSel = document.getElementById('prod-cat');
+      if (catSel) catSel.innerHTML = (data.categories || []).map(c => `<option value="${c}">${c}</option>`).join('');
+
+      const prodList = document.getElementById('owner-products-list');
+      if (prodList) prodList.innerHTML = (data.products || []).map(p => `
+        <div class="bg-[#FFFDF8] p-4 rounded-xl border border-[#D4A017]/30 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-sm text-verde">${p.name}</p>
+            <p class="text-xs text-[#4B5D51]">${p.cat} · <b>${formatARS(p.price)}</b></p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="editProduct(${p.id})" class="text-xs text-[#9c760d] font-bold">Editar</button>
+            <button onclick="deleteProduct(${p.id})" class="text-xs text-red-700 font-bold">Borrar</button>
+          </div>
+        </div>
+      `).join('');
+
+      const catsList = document.getElementById('owner-cats-list');
+      if (catsList) catsList.innerHTML = (data.categories || []).map((c, idx) => `
+        <div class="bg-[#FFFDF8] p-3 rounded-xl border border-[#D4A017]/30 flex items-center justify-between">
+          <span class="font-bold text-sm text-verde">${c}</span>
+          <button onclick="deleteCategory(${idx})" class="text-xs text-red-700 font-bold">Eliminar</button>
+        </div>
+      `).join('');
+
+      if (document.getElementById('set-wa')) {
+        document.getElementById('set-wa').value = data.settings.wa;
+        document.getElementById('set-ig').value = data.settings.ig;
+        document.getElementById('set-bar').value = data.settings.bar;
+        document.getElementById('set-promo').value = data.settings.promoText;
+        document.getElementById('set-pass').value = data.settings.pass;
+      }
+    }
+
+    window.saveProduct = function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('prod-id').value;
+      const colors = document.getElementById('prod-colors').value.split(',').map(x => x.trim()).filter(Boolean);
+      const item = {
+        name: document.getElementById('prod-name').value,
+        cat: document.getElementById('prod-cat').value,
+        price: Number(document.getElementById('prod-price').value),
+        img: document.getElementById('prod-img').value.trim(),
+        colors: colors.length ? colors : ['Natural'],
+        desc: document.getElementById('prod-desc').value,
+        offer: document.getElementById('prod-offer').checked,
+        soldout: document.getElementById('prod-soldout').checked
+      };
+      if (editId) {
+        const idx = data.products.findIndex(p => String(p.id) === String(editId));
+        if (idx !== -1) data.products[idx] = { ...data.products[idx], ...item };
+      } else {
+        data.products.push({ id: Date.now(), ...item });
+      }
+      cancelEditProduct();
+      saveData();
+    };
+
+    window.editProduct = function(id) {
+      const p = data.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('prod-id').value = p.id;
+      document.getElementById('prod-name').value = p.name;
+      document.getElementById('prod-cat').value = p.cat;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-img').value = p.img || '';
+      document.getElementById('prod-colors').value = (p.colors || []).join(', ');
+      document.getElementById('prod-desc').value = p.desc || '';
+      document.getElementById('prod-offer').checked = !!p.offer;
+      document.getElementById('prod-soldout').checked = !!p.soldout;
+      document.getElementById('prod-form-title').textContent = 'Editar Producto';
+      document.getElementById('prod-submit-btn').textContent = 'Actualizar';
+      document.getElementById('prod-cancel-btn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.cancelEditProduct = function() {
+      document.getElementById('prod-id').value = '';
+      document.getElementById('prod-name').value = '';
+      document.getElementById('prod-price').value = '';
+      document.getElementById('prod-img').value = '';
+      document.getElementById('prod-colors').value = '';
+      document.getElementById('prod-desc').value = '';
+      document.getElementById('prod-offer').checked = false;
+      document.getElementById('prod-soldout').checked = false;
+      document.getElementById('prod-form-title').textContent = 'Agregar Producto';
+      document.getElementById('prod-submit-btn').textContent = 'Guardar Producto';
+      document.getElementById('prod-cancel-btn').classList.add('hidden');
+    };
+
+    window.deleteProduct = function(id) {
+      data.products = data.products.filter(p => p.id !== id);
+      saveData();
+    };
+
+    window.addCategory = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cat-name').value.trim();
+      if (name && !data.categories.includes(name)) data.categories.push(name);
+      document.getElementById('cat-name').value = '';
+      saveData();
+    };
+
+    window.deleteCategory = function(idx) {
+      data.categories.splice(idx, 1);
+      saveData();
+    };
+
+    window.saveSettings = function() {
+      data.settings.wa = document.getElementById('set-wa').value.trim();
+      data.settings.ig = document.getElementById('set-ig').value.trim();
+      data.settings.bar = document.getElementById('set-bar').value;
+      data.settings.promoText = document.getElementById('set-promo').value;
+      data.settings.pass = document.getElementById('set-pass').value;
+      saveData();
+      alert('Configuración guardada ✨');
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
