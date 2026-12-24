@@ -955,9 +955,10 @@
         hero.style.backgroundPosition = 'center';
       }
       if (data.settings.bannerOffers) {
-        offers.style.backgroundImage = `linear-gradient(rgba(11,43,28,0.82), rgba(11,43,28,0.85)), url('${data.settings.bannerOffers}')`;
+        offers.style.backgroundImage = `linear-gradient(rgba(11,43,28,0.45), rgba(11,43,28,0.55)), url('${data.settings.bannerOffers}')`;
         offers.style.backgroundSize = 'cover';
         offers.style.backgroundPosition = 'center';
+        offers.style.backgroundColor = 'transparent';
       }
       if (document.getElementById('set-banner-hero')) {
         document.getElementById('set-banner-hero').value = data.settings.bannerHero || '';
