@@ -359,6 +359,7 @@
       <button onclick="switchOwnerTab('products')" class="owner-tab px-4 py-2 rounded-full bg-verde text-mostaza text-xs font-bold">Productos</button>
       <button onclick="switchOwnerTab('categories')" class="owner-tab px-4 py-2 rounded-full bg-white text-verde border border-verde/20 text-xs font-bold">Categorías</button>
       <button onclick="switchOwnerTab('settings')" class="owner-tab px-4 py-2 rounded-full bg-white text-verde border border-verde/20 text-xs font-bold">Contacto & Promos</button>
+      <button onclick="switchOwnerTab('banners')" class="owner-tab px-4 py-2 rounded-full bg-white text-verde border border-verde/20 text-xs font-bold">Banners & Fondos</button>
     </div>
 
     <!-- TAB: PRODUCTOS -->
@@ -408,6 +409,16 @@
         <textarea id="set-promo" rows="2" placeholder="Texto sección ofertas" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm"></textarea>
         <input id="set-pass" type="text" placeholder="Clave del panel dueño" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
         <button onclick="saveSettings()" class="px-6 py-2.5 rounded-full bg-verde text-mostaza font-bold text-xs">Guardar configuración</button>
+      </div>
+    </section>
+ <!-- TAB: BANNERS & FONDOS -->
+    <section id="tab-banners" class="owner-section hidden">
+      <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/30 shadow-sm space-y-3">
+        <h3 class="font-fairy text-2xl font-bold text-verde">Banners y Fondos mágicos ✨</h3>
+        <p class="text-xs text-[#4B5D51]">Escribí el nombre del archivo que subiste a GitHub (ej: <b>banner-principal.png</b>) o un link directo de imagen.</p>
+        <input id="set-banner-hero" type="text" placeholder="Banner principal (ej: banner-principal.png)" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        <input id="set-banner-offers" type="text" placeholder="Fondo de 'El baúl de las ofertas' (ej: fondo-ofertas.png)" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        <button onclick="saveBanners()" class="px-6 py-2.5 rounded-full bg-verde text-mostaza font-bold text-xs">Guardar Banners</button>
       </div>
     </section>
   </main>
@@ -893,6 +904,81 @@
       alert('Configuración guardada ✨');
     };
 
+   // ========== POLVILLO DE HADAS ==========
+    window.fairyDust = function() {
+      const colors = ['#E3B63D', '#D4A017', '#FFFDF8', '#A7D7B8'];
+      for (let i = 0; i < 36; i++) {
+        const dot = document.createElement('span');
+        const size = Math.random() * 6 + 3;
+        dot.style.cssText = `
+          position: fixed;
+          z-index: 9999;
+          pointer-events: none;
+          left: ${Math.random() * 100}vw;
+          top: ${Math.random() * 30 - 5}vh;
+          width: ${size}px;
+          height: ${size}px;
+          border-radius: 9999px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          box-shadow: 0 0 8px #E3B63D;
+          transition: transform ${1.2 + Math.random()}s ease-out, opacity ${1.2 + Math.random()}s ease-out;
+          opacity: 1;
+        `;
+        document.body.appendChild(dot);
+        requestAnimationFrame(() => {
+          dot.style.transform = `translate(${(Math.random() - 0.5) * 140}px, ${70 + Math.random() * 35}vh) scale(0.2)`;
+          dot.style.opacity = '0';
+        });
+        setTimeout(() => dot.remove(), 2400);
+      }
+    };
+
+    // Disparar polvillo al agregar al carrito y al enviar por WA
+    const origAddToCart = window.addToCart;
+    window.addToCart = function(id) {
+      origAddToCart(id);
+      window.fairyDust();
+    };
+    const origSendCart = window.sendCartToWhatsApp;
+    window.sendCartToWhatsApp = function() {
+      window.fairyDust();
+      origSendCart();
+    };
+
+    // Aplicar y guardar banners
+    function applyBanners() {
+      const hero = document.querySelector('.hero-bg');
+      const offers = document.getElementById('ofertas');
+      if (data.settings.bannerHero) {
+        hero.style.backgroundImage = `linear-gradient(135deg, rgba(7,30,19,0.72), rgba(11,43,28,0.62)), url('${data.settings.bannerHero}')`;
+        hero.style.backgroundSize = 'cover';
+        hero.style.backgroundPosition = 'center';
+      }
+      if (data.settings.bannerOffers) {
+        offers.style.backgroundImage = `linear-gradient(rgba(11,43,28,0.82), rgba(11,43,28,0.85)), url('${data.settings.bannerOffers}')`;
+        offers.style.backgroundSize = 'cover';
+        offers.style.backgroundPosition = 'center';
+      }
+      if (document.getElementById('set-banner-hero')) {
+        document.getElementById('set-banner-hero').value = data.settings.bannerHero || '';
+        document.getElementById('set-banner-offers').value = data.settings.bannerOffers || '';
+      }
+    }
+
+    window.saveBanners = function() {
+      data.settings.bannerHero = document.getElementById('set-banner-hero').value.trim();
+      data.settings.bannerOffers = document.getElementById('set-banner-offers').value.trim();
+      saveData();
+      applyBanners();
+      window.fairyDust();
+      alert('Banners guardados ✨');
+    };
+
+    const origRenderAll = renderAll;
+    renderAll = function() {
+      origRenderAll();
+      applyBanners();
+    }; 
     renderAll();
   </script>
 </body>
