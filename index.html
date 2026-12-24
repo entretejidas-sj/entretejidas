@@ -371,7 +371,7 @@
           <input required id="prod-name" type="text" placeholder="Nombre (ej: Collar Aura Tejida)" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
           <select required id="prod-cat" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm bg-white"></select>
           <input required id="prod-price" type="number" placeholder="Precio ($)" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
-          <input id="prod-img" type="text" placeholder="URL de la foto (opcional)" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+        <input id="prod-img" type="text" placeholder="Links de fotos separados por coma (ej: foto1.jpg, foto2.jpg)" class="px-3 py-2 rounded-xl border border-zinc-300 text-sm sm:col-span-2" />
           <input id="prod-colors" type="text" placeholder="Colores de hilo separados por coma (ej: Verde bosque, Mostaza, Natural)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
           <textarea id="prod-desc" rows="2" placeholder="Descripción del producto" class="sm:col-span-2 px-3 py-2 rounded-xl border border-zinc-300 text-sm"></textarea>
           <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-verde">
@@ -979,6 +979,61 @@
       origRenderAll();
       applyBanners();
     }; 
+   // ========== GALERÍA DE MÚLTIPLES FOTOS ==========
+    window.getProductImages = function(imgField) {
+      if (!imgField) return [];
+      return String(imgField)
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+    };
+
+    // Asegura que las tarjetas del catálogo usen siempre la primera foto
+    const _prevRenderProducts = window.renderProducts;
+    if (typeof _prevRenderProducts === 'function') {
+      window.renderProducts = function() {
+        const origData = data.products.map(p => ({ ...p }));
+        data.products = data.products.map(p => {
+          const imgs = window.getProductImages(p.img);
+          return { ...p, img: imgs[0] || '' };
+        });
+        _prevRenderProducts();
+        data.products = origData;
+      };
+    }
+
+    // Mini galería al abrir el detalle del producto (si tiene más de 1 foto)
+    const _prevOpenDetail = window.openProductDetail || window.showProductModal;
+    if (typeof _prevOpenDetail === 'function') {
+      const fnName = window.openProductDetail ? 'openProductDetail' : 'showProductModal';
+      window[fnName] = function(id) {
+        _prevOpenDetail(id);
+        const prod = data.products.find(p => String(p.id) === String(id));
+        if (!prod) return;
+        const imgs = window.getProductImages(prod.img);
+        if (imgs.length <= 1) return;
+
+        setTimeout(() => {
+          const modalImg = document.querySelector('#product-modal img, .modal-img, [id*="detail"] img');
+          if (!modalImg || modalImg.parentElement.querySelector('.multi-gallery-thumbs')) return;
+
+          const thumbs = document.createElement('div');
+          thumbs.className = 'multi-gallery-thumbs flex gap-2 mt-2 overflow-x-auto pb-1 justify-center';
+          imgs.forEach((src, i) => {
+            const t = document.createElement('img');
+            t.src = src;
+            t.className = 'w-12 h-12 object-cover rounded-lg cursor-pointer border-2 transition ' + (i === 0 ? 'border-mostaza' : 'border-transparent opacity-70 hover:opacity-100');
+            t.onclick = () => {
+              modalImg.src = src;
+              thumbs.querySelectorAll('img').forEach(el => el.classList.remove('border-mostaza', 'opacity-100'));
+              t.classList.add('border-mostaza', 'opacity-100');
+            };
+            thumbs.appendChild(t);
+          });
+          modalImg.insertAdjacentElement('afterend', thumbs);
+        }, 50);
+      };
+    }
     renderAll();
   </script>
 </body>
