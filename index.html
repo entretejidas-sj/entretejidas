@@ -412,7 +412,22 @@
     </section>
   </main>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA4ufxsPVFaaCh4beDVPKfnYP5-unkAFwo",
+      authDomain: "bici-center.firebaseapp.com",
+      projectId: "bici-center",
+      storageBucket: "bici-center.firebasestorage.app",
+      messagingSenderId: "978150846776",
+      appId: "1:978150846776:web:fb9bf639dfd10ef2a1d1cd"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const stateDoc = doc(db, "entretejidas", "store");
     const MIN_ORDER = 16000;
     const STORAGE_KEY = 'entretejidas_store_v1';
 
@@ -477,10 +492,23 @@
     let wishlist = JSON.parse(localStorage.getItem('entretejidas_wish') || '[]');
     let activeCat = 'Todas';
 
-    function saveData() {
+   async function saveData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       renderAll();
+      try {
+        await setDoc(stateDoc, data);
+      } catch (e) {
+        console.error("Error guardando en Firebase:", e);
+      }
     }
+
+    onSnapshot(stateDoc, (snap) => {
+      if (snap.exists()) {
+        data = snap.data();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        renderAll();
+      }
+    });
 
     function formatARS(n) {
       return '$' + Number(n || 0).toLocaleString('es-AR');
