@@ -1050,10 +1050,10 @@ if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel();
    // ========== 1. RUEDA INTERACTIVA DE COLLARES EN OFERTA (EDITABLE DESDE EL PANEL) ==========
    window.renderOffersWheel = function() {
   const wheel = document.getElementById('offers-wheel');
-  const titleEl = document.getElementById('wheel-title');
-  const descEl = document.getElementById('wheel-desc');
-  const priceEl = document.getElementById('wheel-price');
-  const btnEl = document.getElementById('wheel-btn');
+ const titleEl = document.getElementById('offer-title');
+  const descEl = document.getElementById('offer-desc');
+  const priceEl = document.getElementById('offer-price');
+  const btnEl = document.getElementById('offer-btn');
   if (!wheel) return;
 
   const list = (typeof products !== 'undefined' && Array.isArray(products))
