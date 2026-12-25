@@ -571,7 +571,7 @@
       // Ofertas
       const offers = products.filter(p => p.offer);
       document.getElementById('offers-grid').innerHTML = offers.length ? offers.map(p => productCardHTML(p, true)).join('') : `<p class="col-span-full text-sm text-[#F7F3E9]/70">Pronto sumaremos nuevas ofertas mágicas ✨</p>`;
-if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel();
+if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel(offers);
       // Contadores
       const totalItems = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById('cart-count').textContent = totalItems;
@@ -1048,7 +1048,7 @@ if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel();
       };
     }
    // ========== 1. RUEDA INTERACTIVA DE COLLARES EN OFERTA (EDITABLE DESDE EL PANEL) ==========
-window.renderOffersWheel = function() {
+window.renderOffersWheel = function(passedOffers) {
   const wheel = document.getElementById('offers-wheel');
   const titleEl = document.getElementById('offer-title');
   const descEl = document.getElementById('offer-desc');
@@ -1057,10 +1057,7 @@ window.renderOffersWheel = function() {
   const centerImg = document.getElementById('offers-center-img');
   const centerFallback = document.getElementById('offers-center-fallback');
   if (!wheel) return;
-
-  const list = (typeof products !== 'undefined' && Array.isArray(products))
-    ? products.filter(p => p.offer)
-    : [];
+const list = Array.isArray(passedOffers) ? passedOffers : [];
 
   if (!list.length) {
     if (titleEl) titleEl.textContent = 'Pronto nuevas promos';
