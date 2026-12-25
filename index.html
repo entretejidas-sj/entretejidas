@@ -1050,10 +1050,10 @@
    // ========== 1. RUEDA INTERACTIVA DE COLLARES EN OFERTA (EDITABLE DESDE EL PANEL) ==========
     function renderOffersWheel() {
       const wheel = document.getElementById('offers-wheel');
-      if (!wheel || !data || !Array.isArray(data.products)) return;
+     if (!wheel || typeof products === 'undefined' || !Array.isArray(products)) return;
 
       // Toma automáticamente todos los productos marcados como oferta
-      const offers = data.products.filter(p => p.offer === true || p.isOffer === true || String(p.tag || '').toLowerCase().includes('oferta'));
+    const offers = products.filter(p => p.offer);
       wheel.innerHTML = '';
 
       if (offers.length === 0) {
