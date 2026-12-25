@@ -1048,96 +1048,65 @@ if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel();
       };
     }
    // ========== 1. RUEDA INTERACTIVA DE COLLARES EN OFERTA (EDITABLE DESDE EL PANEL) ==========
-    window.renderOffersWheel = function() {
-      const wheel = document.getElementById('offers-wheel');
-     if (!wheel || typeof products === 'undefined' || !Array.isArray(products)) return;
+   window.renderOffersWheel = function() {
+  const wheel = document.getElementById('offers-wheel');
+  const titleEl = document.getElementById('wheel-title');
+  const descEl = document.getElementById('wheel-desc');
+  const priceEl = document.getElementById('wheel-price');
+  const btnEl = document.getElementById('wheel-btn');
+  if (!wheel) return;
 
-      // Toma automáticamente todos los productos marcados como oferta
-    const offers = products.filter(p => p.offer);
-      wheel.innerHTML = '';
+  const list = (typeof products !== 'undefined' && Array.isArray(products))
+    ? products.filter(p => p.offer)
+    : [];
 
-      if (offers.length === 0) {
-        document.getElementById('offer-title').textContent = 'Pronto nuevas promos';
-        document.getElementById('offer-desc').textContent = 'Marcá cualquier collar como "Oferta" en tu Panel Administrador y aparecerá aquí automáticamente.';
-        document.getElementById('offer-price').textContent = '';
-        document.getElementById('offer-btn').style.display = 'none';
-        return;
-      }
+  if (!list.length) {
+    if (titleEl) titleEl.textContent = 'Pronto nuevas promos';
+    if (descEl) descEl.textContent = 'Activá la casilla "Oferta" en un producto desde el panel para verlo aquí.';
+    return;
+  }
 
-      const selectOffer = (prod, angle) => {
-        wheel.style.transform = `rotate(${-angle}deg)`;
-        wheel.querySelectorAll('button').forEach((b, idx) => {
-          const a = (360 / offers.length) * idx;
-          const r = (a - 90) * (Math.PI / 180);
-          b.style.transform = `translate(${Math.cos(r) * radius}px, ${Math.sin(r) * radius}px) rotate(${angle}deg)`;
-        });
+  let active = 0;
+  const radius = 140;
 
-        const firstImg = String(prod.img || '').split(',')[0].trim();
-        const centerImg = document.getElementById('offer-center-img');
-        const fallback = document.getElementById('offer-center-fallback');
-        if (firstImg) {
-          centerImg.src = firstImg;
-          centerImg.classList.remove('hidden');
-          fallback.classList.add('hidden');
-        } else {
-          centerImg.classList.add('hidden');
-          fallback.classList.remove('hidden');
-        }
-
-        document.getElementById('offer-title').textContent = prod.name || 'Collar en oferta';
-        document.getElementById('offer-desc').textContent = prod.desc || prod.description || 'Pieza tejida a mano con magia del bosque.';
-        document.getElementById('offer-price').textContent = prod.price ? `$${Number(prod.price).toLocaleString('es-AR')}` : '';
-        const btn = document.getElementById('offer-btn');
-        btn.style.display = 'inline-block';
-        btn.onclick = () => {
-          if (typeof window.addToCart === 'function') window.addToCart(prod.id);
-        };
+  function show(i) {
+    active = i;
+    const p = list[i];
+    if (titleEl) titleEl.textContent = p.name || 'Oferta especial';
+    if (descEl) descEl.textContent = p.desc || p.description || '';
+    if (priceEl) priceEl.textContent = p.price ? `$${p.price}` : '';
+    if (btnEl) {
+      btnEl.onclick = () => {
+        if (typeof openProduct === 'function') openProduct(p.id);
       };
-
-      const radius = 132;
-      offers.forEach((prod, i) => {
-        const angle = (360 / offers.length) * i;
-        const rad = (angle - 90) * (Math.PI / 180);
-        const x = Math.cos(rad) * radius;
-        const y = Math.sin(rad) * radius;
-        const firstImg = String(prod.img || '').split(',')[0].trim();
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.title = prod.name || 'Oferta';
-        btn.innerHTML = firstImg
-          ? `<img src="${firstImg}" class="w-full h-full object-cover rounded-full" />`
-          : `<span class="text-lg">✨</span>`;
-        btn.style.cssText = `
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          width: 52px;
-          height: 52px;
-          margin-left: -26px;
-          margin-top: -26px;
-          transform: translate(${x}px, ${y}px);
-          border-radius: 9999px;
-          background: #0B2B1C;
-          border: 2px solid #E3B63D;
-          overflow: hidden;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          transition: transform 0.35s ease, box-shadow 0.3s;
-          box-shadow: 0 0 14px rgba(227,182,61,0.45);
-        `;
-        btn.onclick = () => {
-          selectOffer(prod, angle);
-          if (typeof window.fairyDust === 'function') window.fairyDust();
-        };
-        wheel.appendChild(btn);
-      });
-
-      // Mostrar el primer collar apenas carga
-      selectOffer(offers[0], 0);
     }
+    const angle = -(360 / list.length) * i;
+    wheel.style.transform = `rotate(${angle}deg)`;
+    wheel.querySelectorAll('.wheel-item').forEach((el, idx) => {
+      el.style.transform = `rotate(${(360 / list.length) * idx}deg) translate(${radius}px) rotate(${-(360 / list.length) * idx - angle}deg)`;
+      el.classList.toggle('ring-4', idx === i);
+      el.classList.toggle('ring-[#D4A017]', idx === i);
+      el.classList.toggle('scale-110', idx === i);
+    });
+  }
+
+  wheel.innerHTML = '';
+  wheel.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+  list.forEach((p, i) => {
+    const img = (p.images && p.images[0]) || p.image || p.img || '';
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'wheel-item absolute top-1/2 left-1/2 -mt-8 -ml-8 w-16 h-16 rounded-full overflow-hidden border-2 border-[#D4A017] bg-[#0B2B1C] shadow-lg transition-all duration-500 cursor-pointer';
+    dot.innerHTML = img
+      ? `<img src="${img}" alt="${p.name || ''}" class="w-full h-full object-cover">`
+      : `<span class="text-xs text-[#D4A017]">★</span>`;
+    dot.onclick = () => show(i);
+    wheel.appendChild(dot);
+  });
+
+  show(0);
+};
+setTimeout(() => { if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel(); }, 800);
 
     // ========== 2. BANNERS CON MOVIMIENTO 3D / PARALLAX ==========
    ;(function initBannerParallax() {
