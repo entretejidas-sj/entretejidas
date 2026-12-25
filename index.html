@@ -1048,12 +1048,14 @@ if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel();
       };
     }
    // ========== 1. RUEDA INTERACTIVA DE COLLARES EN OFERTA (EDITABLE DESDE EL PANEL) ==========
-   window.renderOffersWheel = function() {
+window.renderOffersWheel = function() {
   const wheel = document.getElementById('offers-wheel');
- const titleEl = document.getElementById('offer-title');
+  const titleEl = document.getElementById('offer-title');
   const descEl = document.getElementById('offer-desc');
   const priceEl = document.getElementById('offer-price');
   const btnEl = document.getElementById('offer-btn');
+  const centerImg = document.getElementById('offers-center-img');
+  const centerFallback = document.getElementById('offers-center-fallback');
   if (!wheel) return;
 
   const list = (typeof products !== 'undefined' && Array.isArray(products))
@@ -1066,15 +1068,19 @@ if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel();
     return;
   }
 
-  let active = 0;
   const radius = 140;
 
   function show(i) {
-    active = i;
     const p = list[i];
+    const img = (p.images && p.images[0]) || p.image || p.img || '';
     if (titleEl) titleEl.textContent = p.name || 'Oferta especial';
     if (descEl) descEl.textContent = p.desc || p.description || '';
     if (priceEl) priceEl.textContent = p.price ? `$${p.price}` : '';
+    if (centerImg && img) {
+      centerImg.src = img;
+      centerImg.classList.remove('hidden');
+      if (centerFallback) centerFallback.classList.add('hidden');
+    }
     if (btnEl) {
       btnEl.onclick = () => {
         if (typeof openProduct === 'function') openProduct(p.id);
@@ -1106,7 +1112,6 @@ if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel();
 
   show(0);
 };
-setTimeout(() => { if (typeof window.renderOffersWheel === 'function') window.renderOffersWheel(); }, 800);
 
     // ========== 2. BANNERS CON MOVIMIENTO 3D / PARALLAX ==========
    ;(function initBannerParallax() {
