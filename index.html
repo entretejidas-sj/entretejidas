@@ -572,13 +572,6 @@
       const offers = products.filter(p => p.offer);
       document.getElementById('offers-grid').innerHTML = offers.length ? offers.map(p => productCardHTML(p, true)).join('') : `<p class="col-span-full text-sm text-[#F7F3E9]/70">Pronto sumaremos nuevas ofertas mágicas ✨</p>`;
 
-      // Opiniones
-        <div class="bg-[#FFFDF8] p-5 rounded-2xl border border-[#D4A017]/25 shadow-sm text-sm">
-          <p class="italic text-[#4B5D51]">“${r.text}”</p>
-          <p class="font-bold text-verde mt-3">— ${r.name}</p>
-        </div>
-      `).join('');
-
       // Contadores
       const totalItems = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById('cart-count').textContent = totalItems;
