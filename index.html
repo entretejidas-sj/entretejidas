@@ -9,6 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+  font-family: 'WestburyPress';
+  src: url('westbury.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
     :root {
       --verde-oscuro: #0B2B1C;
       --verde-musgo: #163E2A;
@@ -22,7 +29,9 @@
       background-color: var(--crema);
       color: #1F2D24;
     }
-    .font-fairy { font-family: 'Cormorant Garamond', serif; }
+    .font-fairy {
+  font-family: 'WestburyPress', serif !important;
+}
     .bg-verde { background-color: var(--verde-oscuro); }
     .bg-musgo { background-color: var(--verde-musgo); }
     .bg-mostaza { background-color: var(--mostaza); }
