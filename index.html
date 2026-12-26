@@ -1092,7 +1092,7 @@ const list = Array.isArray(passedOffers) ? passedOffers : [];
     }
     if (btnEl) {
       btnEl.onclick = () => {
-        if (typeof openProduct === 'function') openProduct(p.id);
+        if (typeof openProductModal === 'function') openProductModal(p.id);
       };
     }
     const angle = -(360 / list.length) * i;
