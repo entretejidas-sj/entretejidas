@@ -118,7 +118,7 @@ onAuthStateChanged(auth, u => {
   $("#entrar").hidden = !!u; $("#panel").hidden = !u; cortar.forEach(f => f()); cortar = []; listos = false;
   if (!u) { sucio = false; $("#barra").hidden = true; return; }
   cortar.push(onSnapshot(doc(db, "config", "tienda"), s => { if (!sucio) { cfg = completar(s.exists() ? s.data() : null); if (tab !== "productos") pintar(); } }, falla));
-  cortar.push(onSnapshot(collection(db, "productos"), s => { prods = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)); listos = !s.metadata.fromCache || !s.empty; if (tab === "productos" && !ed) pintar(); }, e => { listos = true; aviso("No se pudieron leer los productos: revisá que las reglas de Firebase tengan el User UID de este usuario.", true); }));
+  cortar.push(onSnapshot(collection(db, "productos"), { includeMetadataChanges: true }, s => { const antes = listos; prods = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)); listos = !s.metadata.fromCache || !s.empty; if (antes && !s.docChanges().length) return; if (tab === "productos" && !ed) pintar(); }, e => { listos = true; aviso("No se pudieron leer los productos: revisá que las reglas de Firebase tengan el User UID de este usuario.", true); }));
   pintar();
 });
 const errL = m => { $("#errLogin").textContent = m; $("#errLogin").hidden = !m; };
@@ -159,8 +159,8 @@ function vProductos() {
   const cn = id => cfg.categorias.find(c => c.id === id)?.n || "Sin categoría";
   return `<div class="f" style="justify-content:space-between"><h2>Productos</h2><button class="b p" data-a="nuevo">Agregar producto</button></div>
   ${!listos ? `<p style="margin-top:20px">Cargando…</p>` : !prods.length ? `<div class="hoja"><h3>Todavía no hay productos</h3><p>Podés empezar con tus tres piezas ya fotografiadas. Se cargan como borradores: nadie las ve hasta que les pongas precio y las publiques.</p><button class="b o" data-a="semilla" style="margin-top:14px">Cargar mis 3 piezas</button></div>` :
-    `<div class="hoja" style="padding-block:6px">${prods.map((p, i) => `<div class="pr" ${i ? "" : `style="border:0"`}>${p.fotos?.[0] ? `<img alt="" data-foto="${esc(p.fotos[0])}">` : `<span class="nf"></span>`}
-      <div class="m"><b>${esc(p.nombre || "Sin nombre")}</b><div>${p.precio ? precio(p.precio) : "Falta el precio"} · ${esc(cn(p.cat))}</div><span class="est ${p.publicado ? "si" : ""}">${p.publicado ? (p.agotado ? "Publicado, agotado" : "Publicado") : "Borrador"}</span><div style="margin-top:6px"><button class="b ch" data-a="editar" data-id="${esc(p.id)}">Editar</button></div></div>
+    `${prods.some(p => !p.publicado) ? `<div class="av"><b>${prods.filter(p => !p.publicado).length} en borrador:</b> no se ven en la tienda hasta que les pongas precio y toques Publicar.</div>` : ""}<div class="hoja" style="padding-block:6px">${prods.map((p, i) => `<div class="pr" ${i ? "" : `style="border:0"`}>${p.fotos?.[0] ? `<img alt="" data-foto="${esc(p.fotos[0])}">` : `<span class="nf"></span>`}
+      <div class="m"><b>${esc(p.nombre || "Sin nombre")}</b><div>${p.precio ? precio(p.precio) : "Falta el precio"} · ${esc(cn(p.cat))}</div><span class="est ${p.publicado ? "si" : ""}">${p.publicado ? (p.agotado ? "Publicado, agotado" : "Publicado") : "Borrador"}</span>${p.publicado && (p.oferta || p.antes > p.precio) && !p.agotado ? `<span class="est"> · En la rueda de ofertas</span>` : ""}<div class="f" style="margin-top:6px"><button class="b ch" data-a="editar" data-id="${esc(p.id)}">Editar</button><button class="b ch ${p.publicado ? "" : "o"}" data-a="publicar" data-id="${esc(p.id)}">${p.publicado ? "Ocultar" : "Publicar"}</button></div></div>
       <div class="flechas"><button data-a="mover" data-i="${i}" data-d="-1" ${i ? "" : "disabled"} aria-label="Subir ${esc(p.nombre)}">▲</button><button data-a="mover" data-i="${i}" data-d="1" ${i < prods.length - 1 ? "" : "disabled"} aria-label="Bajar ${esc(p.nombre)}">▼</button></div></div>`).join("")}</div>`}`;
 }
 function vEditor() {
@@ -212,6 +212,12 @@ const acc = {
   nuevo() { ed = { nuevo: true, subidas: [], quitadas: [], p: { nombre: "", precio: null, antes: null, cat: cfg.categorias[0]?.id || "", fotos: [], colores: [], desc: "", oferta: false, agotado: false, publicado: false } }; pintar(); scrollTo(0, 0); },
   editar(d) { const { id, ...p } = structuredClone(prods.find(x => x.id === d.id)); ed = { id, subidas: [], quitadas: [], p: { fotos: [], colores: [], desc: "", ...p } }; pintar(); scrollTo(0, 0); },
   cancelar,
+  async publicar(d, el) {
+    const p = prods.find(x => x.id === d.id), v = !p.publicado;
+    if (v && !(p.precio > 0 && p.fotos?.length)) { acc.editar(d); ed.p.publicado = true; pintar(); const er = $("#errProd"); er.textContent = p.precio > 0 ? "Agregá al menos una foto y guardá para publicarlo." : "Ponele el precio y guardá para publicarlo."; er.hidden = false; $(p.precio > 0 ? "#fotos" : "[data-p=precio]").focus(); return; }
+    el.disabled = true; const { id, ...x } = p;
+    try { await conTiempo(setDoc(doc(db, "productos", id), { ...x, publicado: v })); aviso(v ? "Publicado: ya se ve en la tienda" : "Oculto: ya no se ve en la tienda"); } catch (e) { falla(e); el.disabled = false; }
+  },
   async borrar() { if (!confirm(`¿Borrar "${ed.p.nombre}"? No se puede deshacer.`)) return; try { await conTiempo(deleteDoc(doc(db, "productos", ed.id))); [...ed.p.fotos, ...ed.quitadas].forEach(borrarFoto); ed = null; pintar(); aviso("Producto borrado"); } catch (e) { falla(e); } },
   async mover(d) { mover(prods, +d.i, +d.d); const b = writeBatch(db); prods.forEach((p, i) => { p.orden = i; b.update(doc(db, "productos", p.id), { orden: i }); }); pintar(); b.commit().catch(falla); },
   fIzq(d) { mover(ed.p.fotos, +d.i, -1); pintar(); }, fDer(d) { mover(ed.p.fotos, +d.i, 1); pintar(); },
