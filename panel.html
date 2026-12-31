@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · Entretejidas</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Westbury;src:url(westbury.otf) format("opentype");font-display:swap}
+:root{--verde:#002110;--mostaza:#D79622;--crema:#F7F3E9;--papel:#FFFDF8;--tinta:#1B3326;--suave:#4A6153;--linea:#D5D3C4;--rojo:#9B2C1F}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;background:var(--crema);color:var(--tinta);padding-bottom:110px}
+h1,h2{font-family:Westbury,serif;font-weight:400;line-height:1.1;color:var(--verde)}
+h2{font-size:1.9rem}h3{font-size:1.05rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+[hidden]{display:none!important}
+.b{min-height:46px;padding:10px 20px;border-radius:99px;font-weight:700;border:1.5px solid var(--verde);color:var(--verde);background:transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b.p{background:var(--verde);color:var(--papel)}
+.b.o{background:var(--mostaza);border-color:var(--mostaza)}
+.b.r{border-color:transparent;color:var(--rojo);padding-inline:10px}
+.b.ch{min-height:42px;padding:6px 14px;font-size:.9rem}
+.b:disabled{opacity:.5;cursor:default}
+label.c{display:block;font-weight:600;font-size:.92rem;margin-top:14px}
+label.c small{font-weight:400;color:var(--suave);display:block}
+input:not([type]),input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],select,textarea{display:block;width:100%;margin-top:5px;min-height:46px;padding:10px 14px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;font-size:16px;font-weight:400}
+textarea{min-height:88px;resize:vertical;field-sizing:content}
+input[type=color]{width:60px;height:46px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;padding:4px;margin-top:5px;display:block}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.dos{grid-template-columns:1fr}}
+.f{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hoja{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:20px;margin-top:16px}
+.entrar{max-width:410px;margin:8vh auto;padding:0 20px}
+.entrar .hoja{padding:28px}
+.entrar img{width:76px;border-radius:50%;display:block;margin:0 auto 14px}
+.entrar h1{text-align:center;font-size:2.3rem}
+.av{padding:12px 16px;border-radius:12px;margin-top:14px;background:#F6E5C3;color:#4d3300}
+.av.mal{background:#F8DDD8;color:#6d180d}
+.top{background:var(--verde);color:var(--crema);position:sticky;top:0;z-index:5}
+.top>div{max-width:920px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{color:var(--mostaza);font-size:1.6rem}
+.top a,.top button{color:var(--crema);font-weight:600;font-size:.92rem;padding:10px 6px;text-decoration:underline;text-underline-offset:4px}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:920px;margin:auto;padding:0 16px;scrollbar-width:none}
+.tabs button{padding:12px 14px;white-space:nowrap;text-decoration:none;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{border-color:var(--mostaza);color:var(--mostaza)}
+.cont{max-width:920px;margin:auto;padding:26px 20px}
+.pr{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
+.pr img,.pr .nf{width:64px;height:80px;border-radius:10px;object-fit:cover;background:#E9E3D3;flex:none}
+.pr .m{flex:1;min-width:0}
+.est{font-size:.84rem;font-weight:700;color:var(--suave)}
+.est.si{color:#1e6b3c}
+.flechas{display:flex;flex-direction:column}
+.flechas button{width:44px;height:38px;font-size:1.1rem}
+.flechas button:disabled{opacity:.25}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:8px}
+.fotos figure{position:relative}
+.fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#E9E3D3;display:block}
+.fotos .f{gap:0;justify-content:space-between;flex-wrap:nowrap}
+.fotos .f button{min-width:38px;min-height:42px;font-weight:700}
+.fotos b{position:absolute;left:6px;top:6px;background:var(--mostaza);color:var(--verde);border-radius:99px;font-size:.74rem;padding:2px 9px}
+.sub{aspect-ratio:4/5;border:2px dashed #A9AE98;border-radius:12px;display:grid;place-items:center;text-align:center;cursor:pointer;font-weight:600;padding:10px;font-size:.92rem}
+.sub input,.b input[type=file]{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0;margin:0}
+.sub:focus-within,.b:focus-within{outline:3px solid var(--mostaza)}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;cursor:pointer}
+.chk input{width:24px;height:24px;accent-color:var(--verde);flex:none}
+.chk b{display:block}.chk small{color:var(--suave)}
+details.hoja{padding:0}
+details.hoja>summary{padding:18px 20px;font-weight:700;cursor:pointer}
+details.hoja>div{padding:0 20px 22px}
+.it{border-top:1px solid var(--linea);padding:10px 0 14px}
+.ban{width:100%;max-height:230px;object-fit:cover;border-radius:12px;background:#E9E3D3;margin:10px 0}
+.guardar{position:fixed;left:0;right:0;bottom:0;background:var(--verde);color:var(--crema);padding:14px 20px;z-index:9;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--verde);color:var(--crema);padding:13px 22px;border-radius:14px;z-index:20;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.3);border:1px solid var(--mostaza)}
+.toast.mal{background:var(--rojo)}
+</style>
+</head>
+<body>
+<div class="entrar" id="entrar" hidden>
+  <form class="hoja" id="fLogin">
+    <img src="logo.png" alt=""><h1>Panel Entretejidas</h1>
+    <label class="c">Mail<input type="email" id="mail" autocomplete="username" required></label>
+    <label class="c">Contraseña<input type="password" id="clave" autocomplete="current-password" required></label>
+    <div class="av mal" id="errLogin" role="alert" hidden></div>
+    <button class="b p" style="width:100%;margin-top:18px">Entrar</button>
+    <div class="f" style="justify-content:space-between;margin-top:10px"><button type="button" class="b r" id="olvide" style="color:var(--verde)">Olvidé mi contraseña</button><a href="index.html">Volver a la tienda</a></div>
+  </form>
+</div>
+
+<div id="panel" hidden>
+  <header class="top"><div><h1>Panel</h1><span class="f"><a href="index.html" target="_blank">Ver tienda</a><button id="salir">Salir</button></span></div>
+    <div class="tabs" role="tablist" style="padding-block:0;justify-content:flex-start">
+      <button role="tab" data-tab="productos">Productos</button><button role="tab" data-tab="textos">Textos</button><button role="tab" data-tab="categorias">Categorías</button><button role="tab" data-tab="banners">Banners</button><button role="tab" data-tab="compra">Compra y contacto</button>
+    </div></header>
+  <main class="cont" id="cont"></main>
+</div>
+<div class="guardar" id="barra" hidden><span>Tenés cambios sin guardar</span><button class="b o" id="bGuardar">Guardar cambios</button></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="module">
+import { app, db, GRUPOS, LISTAS, INICIAL, completar, esc, precio, cargarFotos } from "./comun.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, collection, onSnapshot, setDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = s => document.querySelector(s), auth = getAuth(app);
+const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+let cfg = completar(null), prods = [], tab = "productos", ed = null, sucio = false, cortar = [], abiertos = new Set(["Portada"]), listos = false;
+
+let tt; function aviso(m, mal) { const t = $("#toast"); t.textContent = m; t.className = "toast" + (mal ? " mal" : ""); t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, mal ? 8000 : 3200); }
+const falla = e => { console.error(e); aviso(e.code === "permission-denied" ? "Firebase no dejó guardar: revisá que el User UID de las reglas sea el de este usuario." : e.code === "resource-exhausted" ? "Se llegó al límite gratis de Firebase por hoy. Probá mañana." : "No se pudo guardar. Revisá la conexión y probá de nuevo.", true); };
+// Si no hay internet Firebase espera callado: avisamos en vez de dejar la duda
+const conTiempo = p => navigator.onLine === false ? Promise.reject(new Error("sin internet")) : Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error("tardó demasiado")), 25000))]);
+
+/* ---------- Ingreso ---------- */
+onAuthStateChanged(auth, u => {
+  $("#entrar").hidden = !!u; $("#panel").hidden = !u; cortar.forEach(f => f()); cortar = []; listos = false;
+  if (!u) { sucio = false; $("#barra").hidden = true; return; }
+  cortar.push(onSnapshot(doc(db, "config", "tienda"), s => { if (!sucio) { cfg = completar(s.exists() ? s.data() : null); if (tab !== "productos") pintar(); } }, falla));
+  cortar.push(onSnapshot(collection(db, "productos"), s => { prods = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)); listos = !s.metadata.fromCache || !s.empty; if (tab === "productos" && !ed) pintar(); }, e => { listos = true; aviso("No se pudieron leer los productos: revisá que las reglas de Firebase tengan el User UID de este usuario.", true); }));
+  pintar();
+});
+const errL = m => { $("#errLogin").textContent = m; $("#errLogin").hidden = !m; };
+$("#fLogin").onsubmit = async e => {
+  e.preventDefault(); errL(""); const b = e.submitter; b.disabled = true;
+  try { await signInWithEmailAndPassword(auth, $("#mail").value.trim(), $("#clave").value); $("#clave").value = ""; }
+  catch (x) { errL(/credential|password|user/.test(x.code) ? "El mail o la contraseña no coinciden." : x.code === "auth/too-many-requests" ? "Demasiados intentos. Esperá unos minutos." : "No se pudo entrar. Revisá la conexión."); }
+  b.disabled = false;
+};
+$("#olvide").onclick = async () => { const m = $("#mail").value.trim(); if (!m) return errL("Escribí tu mail arriba y volvé a tocar acá."); try { await sendPasswordResetEmail(auth, m); aviso("Si el mail está registrado, te llega un link para cambiar la contraseña."); } catch { errL("No se pudo enviar el mail."); } };
+$("#salir").onclick = () => { if (!sucio || confirm("Hay cambios sin guardar. ¿Salir igual?")) signOut(auth); };
+addEventListener("beforeunload", e => { if (sucio || ed) e.preventDefault(); });
+
+/* ---------- Fotos: se achican en el celular antes de subir ---------- */
+async function achicar(img, lado, tope) {
+  let L = lado, q = .84, r; const w = img.naturalWidth, h = img.naturalHeight;
+  for (let i = 0; i < 9; i++) { const k = Math.min(1, L / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); r = c.toDataURL("image/jpeg", q); if (r.length < tope) return r; q > .62 ? q -= .1 : L *= .82; }
+  return r;
+}
+async function subir(file, lado = 1500, tope = 620000) {
+  const u = URL.createObjectURL(file), img = new Image(); img.src = u;
+  try { await img.decode(); } catch { URL.revokeObjectURL(u); throw Object.assign(new Error("formato"), { foto: file.name }); }
+  const id = nuevoId(), g = await achicar(img, lado, tope), m = await achicar(img, 680, 130000); URL.revokeObjectURL(u);
+  const b = writeBatch(db); b.set(doc(db, "fotos", id), { d: m }); b.set(doc(db, "fotos", id + "-g"), { d: g }); await conTiempo(b.commit());
+  return "db:" + id;
+}
+const borrarFoto = r => { if (!r?.startsWith("db:")) return; const b = writeBatch(db), i = r.slice(3); b.delete(doc(db, "fotos", i)); b.delete(doc(db, "fotos", i + "-g")); b.commit().catch(console.warn); };
+
+/* ---------- Pantallas ---------- */
+function pintar() {
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  $("#cont").innerHTML = ({ productos: vProductos, textos: vTextos, categorias: vCategorias, banners: vBanners, compra: vCompra })[tab](); cargarFotos($("#cont"));
+}
+const marcar = () => { sucio = true; $("#barra").hidden = false; };
+
+function vProductos() {
+  if (ed) return vEditor();
+  const cn = id => cfg.categorias.find(c => c.id === id)?.n || "Sin categoría";
+  return `<div class="f" style="justify-content:space-between"><h2>Productos</h2><button class="b p" data-a="nuevo">Agregar producto</button></div>
+  ${!listos ? `<p style="margin-top:20px">Cargando…</p>` : !prods.length ? `<div class="hoja"><h3>Todavía no hay productos</h3><p>Podés empezar con tus tres piezas ya fotografiadas. Se cargan como borradores: nadie las ve hasta que les pongas precio y las publiques.</p><button class="b o" data-a="semilla" style="margin-top:14px">Cargar mis 3 piezas</button></div>` :
+    `<div class="hoja" style="padding-block:6px">${prods.map((p, i) => `<div class="pr" ${i ? "" : `style="border:0"`}>${p.fotos?.[0] ? `<img alt="" data-foto="${esc(p.fotos[0])}">` : `<span class="nf"></span>`}
+      <div class="m"><b>${esc(p.nombre || "Sin nombre")}</b><div>${p.precio ? precio(p.precio) : "Falta el precio"} · ${esc(cn(p.cat))}</div><span class="est ${p.publicado ? "si" : ""}">${p.publicado ? (p.agotado ? "Publicado, agotado" : "Publicado") : "Borrador"}</span><div style="margin-top:6px"><button class="b ch" data-a="editar" data-id="${esc(p.id)}">Editar</button></div></div>
+      <div class="flechas"><button data-a="mover" data-i="${i}" data-d="-1" ${i ? "" : "disabled"} aria-label="Subir ${esc(p.nombre)}">▲</button><button data-a="mover" data-i="${i}" data-d="1" ${i < prods.length - 1 ? "" : "disabled"} aria-label="Bajar ${esc(p.nombre)}">▼</button></div></div>`).join("")}</div>`}`;
+}
+function vEditor() {
+  const p = ed.p;
+  return `<h2>${ed.nuevo ? "Agregar producto" : "Editar producto"}</h2><form class="hoja" id="fProd" novalidate>
+    <h3>Fotos</h3><small>La primera es la que se ve en el catálogo.</small>
+    <div class="fotos">${p.fotos.map((f, i) => `<figure>${i ? "" : "<b>Principal</b>"}<img alt="Foto ${i + 1}" data-foto="${esc(f)}"><div class="f"><button type="button" data-a="fIzq" data-i="${i}" ${i ? "" : "disabled"} aria-label="Mover antes">◀</button><button type="button" data-a="fBorrar" data-i="${i}" aria-label="Quitar foto" style="color:var(--rojo)">Quitar</button><button type="button" data-a="fDer" data-i="${i}" ${i < p.fotos.length - 1 ? "" : "disabled"} aria-label="Mover después">▶</button></div></figure>`).join("")}
+      <label class="sub">${ed.sube ? "Subiendo…" : "Agregar fotos"}<input type="file" id="fotos" accept="image/*" multiple ${ed.sube ? "disabled" : ""}></label></div>
+    ${porLink("foto", "O pegá el link de una foto")}
+    <label class="c">Nombre<input type="text" data-p="nombre" value="${esc(p.nombre)}"></label>
+    <div class="dos"><label class="c">Precio<input type="number" inputmode="numeric" min="0" data-p="precio" value="${p.precio || ""}" placeholder="Ej: 12500"></label>
+    <label class="c">Precio anterior (opcional)<input type="number" inputmode="numeric" min="0" data-p="antes" value="${p.antes || ""}" placeholder="Se muestra tachado"></label></div>
+    <label class="c">Categoría<select data-p="cat"><option value="">Sin categoría</option>${cfg.categorias.map(c => `<option value="${esc(c.id)}" ${c.id === p.cat ? "selected" : ""}>${esc(c.n)}</option>`).join("")}</select></label>
+    <label class="c">Colores de hilo<small>Separados por coma. Si lo dejás vacío, no se pide color.</small><input type="text" data-p="colores" value="${esc((p.colores || []).join(", "))}" placeholder="Natural, Marrón, Verde"></label>
+    <label class="c">Descripción<textarea data-p="desc">${esc(p.desc)}</textarea></label>
+    <label class="chk"><input type="checkbox" data-p="oferta" ${p.oferta ? "checked" : ""}><span><b>En oferta</b><small>Aparece en la rueda del baúl de las ofertas. Si ponés precio anterior, aparece igual.</small></span></label>
+    <label class="chk"><input type="checkbox" data-p="agotado" ${p.agotado ? "checked" : ""}><span><b>Agotado</b><small>Se sigue viendo, pero no se puede comprar.</small></span></label>
+    <label class="chk"><input type="checkbox" data-p="publicado" ${p.publicado ? "checked" : ""}><span><b>Publicado en la tienda</b><small>Si no está marcado, queda como borrador y solo lo ves vos.</small></span></label>
+    <div class="av mal" id="errProd" role="alert" hidden></div>
+    <div class="f" style="margin-top:20px"><button class="b p" ${ed.sube ? "disabled" : ""}>Guardar producto</button><button type="button" class="b" data-a="cancelar">Cancelar</button>${ed.nuevo ? "" : `<button type="button" class="b r" data-a="borrar">Borrar producto</button>`}</div></form>`;
+}
+const porLink = (k, n) => `<label class="c">${n}<small>Tiene que ser el link directo de la imagen y empezar con https. También sirve el nombre de un archivo que hayas subido a GitHub.</small></label><div class="f" style="flex-wrap:nowrap;margin-top:5px"><input type="text" inputmode="url" data-link="${k}" aria-label="${n}" placeholder="https://..." style="margin:0"><button type="button" class="b ch" data-a="usarLink" data-k="${k}">Usar</button></div>`;
+const campo = (n, v, attr, tipo) => `<label class="c">${esc(n)}${tipo === "largo" ? `<textarea ${attr}>${esc(v)}</textarea>` : tipo === "color" ? `<input type="color" value="${esc(v || "#8fb7a6")}" ${attr}>` : `<input type="text" value="${esc(v)}" ${attr}>`}</label>`;
+function vLista(k, n, cs) {
+  const s = typeof INICIAL[k][0] === "string";
+  return `<h3 style="margin-top:28px">${esc(n)}</h3>${cfg[k].map((it, i) => `<div class="it">${s ? campo("Opción " + (i + 1), it, `data-l="${k}" data-i="${i}"`) : cs.map(([c, l, t]) => campo(l, it[c], `data-l="${k}" data-i="${i}" data-k="${c}"`, t)).join("")}<div class="f" style="gap:0"><button class="b r" data-a="lMover" data-l="${k}" data-i="${i}" ${i ? "" : "disabled"} style="color:var(--verde)">Subir</button><button class="b r" data-a="lBorrar" data-l="${k}" data-i="${i}">Quitar</button></div></div>`).join("")}<button class="b ch" data-a="lMas" data-l="${k}">Agregar</button>`;
+}
+function vTextos() {
+  return `<h2>Textos</h2><p>Todos los títulos y párrafos de la tienda. Si dejás uno vacío, no se muestra. Donde escribas <b>{minimo}</b> aparece solo el mínimo de compra (${precio(cfg.minimo)}).</p>
+  ${GRUPOS.map(([g, cs]) => `<details class="hoja" data-g="${esc(g)}" ${abiertos.has(g) ? "open" : ""}><summary>${esc(g)}</summary><div>${cs.map(([k, n, , t]) => campo(n, cfg.textos[k], `data-x="${k}"`, t)).join("")}${LISTAS.filter(l => l[3] === g).map(([k, n, c]) => vLista(k, n, c)).join("")}</div></details>`).join("")}`;
+}
+function vCategorias() {
+  return `<h2>Categorías</h2><p>Son los colgantes que filtran el catálogo. Una categoría aparece cuando tiene al menos un producto publicado.</p><div class="hoja">${cfg.categorias.map((c, i) => `<div class="it" ${i ? "" : `style="border:0"`}>${campo("Nombre", c.n, `data-c="${i}"`)}<div class="f" style="gap:0"><button class="b r" data-a="cMover" data-i="${i}" ${i ? "" : "disabled"} style="color:var(--verde)">Subir</button><button class="b r" data-a="cBorrar" data-i="${i}">Quitar</button></div></div>`).join("")}<button class="b ch" data-a="cMas">Agregar categoría</button></div>`;
+}
+function vBanners() {
+  const B = [["hero", "Portada en compu", "Horizontal. El texto va abajo a la izquierda."], ["heroCel", "Portada en celular", "Vertical."], ["ofertas", "Fondo de las ofertas", "Horizontal. El título va a la derecha."], ["historia", "Foto de Nuestra historia", "Vertical, se ve con forma de arco."]];
+  return `<h2>Banners</h2>${B.map(([k, n, d]) => `<div class="hoja"><h3>${n}</h3><small>${d}</small><img class="ban" alt="" data-foto="${esc(cfg.banners[k])}" data-g="1"><div class="f"><label class="b ch p">Cambiar imagen<input type="file" accept="image/*" data-b="${k}"></label>${cfg.banners[k] !== INICIAL.banners[k] ? `<button class="b ch" data-a="bOrig" data-k="${k}">Volver a la original</button>` : ""}</div>${porLink(k, "O pegá el link de una imagen")}</div>`).join("")}`;
+}
+function vCompra() {
+  return `<h2>Compra y contacto</h2><div class="hoja"><label class="c">Mínimo de compra ($)<input type="number" inputmode="numeric" min="0" data-s="minimo" value="${cfg.minimo}"></label>
+  <label class="c">WhatsApp<small>Con 549 adelante y sin espacios, por ejemplo 5492645298031.</small><input type="tel" data-s="wa" value="${esc(cfg.wa)}"></label><label class="c">Instagram<small>Sin el @.</small><input type="text" data-s="ig" value="${esc(cfg.ig)}"></label></div>
+  <div class="hoja">${vLista("pagos", "Formas de pago")}</div><div class="hoja">${vLista("entregas", "Entregas y envíos")}</div>`;
+}
+
+/* ---------- Acciones ---------- */
+const mover = (a, i, d) => { const [x] = a.splice(i, 1); a.splice(i + d, 0, x); };
+const cancelar = () => { ed.subidas.forEach(borrarFoto); ed = null; pintar(); scrollTo(0, 0); };
+const acc = {
+  nuevo() { ed = { nuevo: true, subidas: [], quitadas: [], p: { nombre: "", precio: null, antes: null, cat: cfg.categorias[0]?.id || "", fotos: [], colores: [], desc: "", oferta: false, agotado: false, publicado: false } }; pintar(); scrollTo(0, 0); },
+  editar(d) { const { id, ...p } = structuredClone(prods.find(x => x.id === d.id)); ed = { id, subidas: [], quitadas: [], p: { fotos: [], colores: [], desc: "", ...p } }; pintar(); scrollTo(0, 0); },
+  cancelar,
+  async borrar() { if (!confirm(`¿Borrar "${ed.p.nombre}"? No se puede deshacer.`)) return; try { await conTiempo(deleteDoc(doc(db, "productos", ed.id))); [...ed.p.fotos, ...ed.quitadas].forEach(borrarFoto); ed = null; pintar(); aviso("Producto borrado"); } catch (e) { falla(e); } },
+  async mover(d) { mover(prods, +d.i, +d.d); const b = writeBatch(db); prods.forEach((p, i) => { p.orden = i; b.update(doc(db, "productos", p.id), { orden: i }); }); pintar(); b.commit().catch(falla); },
+  fIzq(d) { mover(ed.p.fotos, +d.i, -1); pintar(); }, fDer(d) { mover(ed.p.fotos, +d.i, 1); pintar(); },
+  fBorrar(d) { ed.quitadas.push(...ed.p.fotos.splice(+d.i, 1)); pintar(); },
+  async usarLink(d, el) {
+    const inp = $(`[data-link="${d.k}"]`), mio = ed; let v = inp.value.trim(); if (!v) return inp.focus();
+    if (/^http:/i.test(v)) v = v.replace(/^http:/i, "https:");
+    if (/^https:/i.test(v)) { try { v = new URL(v).href; } catch { return aviso("Ese link no está bien escrito.", true); } }
+    else if (!/^[^:?#\/\\]+\.(jpe?g|png|webp|gif|avif)$/i.test(v)) return aviso("Pegá un link que empiece con https o el nombre de un archivo, por ejemplo collar.jpg", true);
+    el.disabled = true; el.textContent = "Probando…";
+    const ok = await new Promise(f => { const i = new Image(); i.onload = () => f(true); i.onerror = () => f(false); setTimeout(() => f(false), 12000); i.src = /^https:/.test(v) ? v : encodeURI(v); });
+    el.disabled = false; el.textContent = "Usar";
+    if (!ok) return aviso("Ese link no abre una imagen. Tiene que ser el link directo de la foto, no el de la página donde está.", true);
+    if (d.k === "foto") { if (ed !== mio || !ed) return; ed.p.fotos.push(v); } else { cfg.banners[d.k] = v; marcar(); }
+    pintar(); aviso("Foto agregada. Acordate de guardar.");
+  },
+  async semilla(d, el) {
+    el.disabled = true; const b = writeBatch(db), base = { precio: null, antes: null, cat: "collares", oferta: false, agotado: false, publicado: false };
+    [{ nombre: "Collar con perla central", fotos: ["pieza-perla-1.jpg", "pieza-perla-2.jpg", "pieza-perla-3.jpg"], colores: ["Marrón"], desc: "Collar corto tejido en macramé, con una perla al centro y cierre regulable." },
+     { nombre: "Collar con piedritas verdes", fotos: ["pieza-piedritas-1.jpg", "pieza-piedritas-2.jpg"], colores: ["Natural"], desc: "Collar corto tejido en macramé, con piedritas verdes, cuentas transparentes y cierre regulable." },
+     { nombre: "Collar doble con piedra celeste", fotos: ["pieza-celeste-1.jpg"], colores: ["Natural"], desc: "Collar de doble vuelta tejido en macramé, con una piedra celeste engarzada y cierre regulable." }]
+      .forEach((p, i) => b.set(doc(db, "productos", nuevoId() + i), { ...base, ...p, orden: i }));
+    try { await conTiempo(b.commit()); aviso("Listo: ahora poneles precio y publicalas"); } catch (e) { falla(e); el.disabled = false; }
+  },
+  lMas(d) { const s = typeof INICIAL[d.l][0] === "string"; cfg[d.l].push(s ? "" : { t: "", d: "" }); marcar(); pintar(); }, lBorrar(d) { cfg[d.l].splice(+d.i, 1); marcar(); pintar(); }, lMover(d) { mover(cfg[d.l], +d.i, -1); marcar(); pintar(); },
+  cMas() { cfg.categorias.push({ id: "c" + nuevoId(), n: "" }); marcar(); pintar(); }, cMover(d) { mover(cfg.categorias, +d.i, -1); marcar(); pintar(); },
+  cBorrar(d) { const c = cfg.categorias[+d.i], n = prods.filter(p => p.cat === c.id).length; if (n && !confirm(`${n} producto(s) van a quedar sin categoría. ¿Quitarla igual?`)) return; cfg.categorias.splice(+d.i, 1); marcar(); pintar(); },
+  bOrig(d) { cfg.banners[d.k] = INICIAL.banners[d.k]; marcar(); pintar(); }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tab) { if (ed) { if (!confirm("Estás editando un producto. ¿Salir sin guardarlo?")) return; cancelar(); } tab = b.dataset.tab; pintar(); scrollTo(0, 0); }
+  else if (b.dataset.a) acc[b.dataset.a](b.dataset, b);
+});
+document.addEventListener("toggle", e => { const g = e.target.dataset?.g; if (g) e.target.open ? abiertos.add(g) : abiertos.delete(g); }, true);
+document.addEventListener("input", e => {
+  const t = e.target, d = t.dataset;
+  if (d.p) ed.p[d.p] = t.type === "checkbox" ? t.checked : t.type === "number" ? (t.value ? Math.round(+t.value) : null) : d.p === "colores" ? t.value.split(",").map(x => x.trim()).filter(Boolean) : t.value;
+  else if (d.x) { cfg.textos[d.x] = t.value; marcar(); }
+  else if (d.l) { d.k ? cfg[d.l][+d.i][d.k] = t.value : cfg[d.l][+d.i] = t.value; marcar(); }
+  else if (d.c) { cfg.categorias[+d.c].n = t.value; marcar(); }
+  else if (d.s) { cfg[d.s] = d.s === "minimo" ? Math.max(0, Math.round(+t.value || 0)) : d.s === "wa" ? t.value.replace(/\D/g, "") : t.value.trim().replace(/^@/, ""); marcar(); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target; if (t.type !== "file" || !t.files.length) return; const fs = [...t.files];
+  if (t.id === "fotos") {
+    const mio = ed; ed.sube = true; pintar();
+    for (const f of fs) { try { const r = await subir(f); if (ed !== mio) { borrarFoto(r); return; } ed.p.fotos.push(r); ed.subidas.push(r); } catch (x) { x.foto ? aviso(`No se pudo abrir ${x.foto}. Probá con una foto JPG o PNG.`, true) : falla(x); if (!x.foto) break; } }
+    if (ed === mio) { ed.sube = false; pintar(); }
+  } else if (t.dataset.b) { const l = t.parentElement; l.firstChild.textContent = "Subiendo…"; t.disabled = true; try { cfg.banners[t.dataset.b] = await subir(fs[0], 2000, 940000); marcar(); } catch (x) { x.foto ? aviso("No se pudo abrir esa imagen. Probá con una JPG o PNG.", true) : falla(x); } if (tab === "banners") pintar(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset?.link) { e.preventDefault(); $(`[data-a=usarLink][data-k="${e.target.dataset.link}"]`).click(); } });
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "fProd") return; e.preventDefault(); const p = ed.p, er = $("#errProd"); p.nombre = p.nombre.trim();
+  const m = !p.nombre ? "Falta el nombre." : p.publicado && !(p.precio > 0) ? "Para publicarlo falta el precio." : p.publicado && !p.fotos.length ? "Para publicarlo agregá al menos una foto." : p.antes && p.precio && p.antes <= p.precio ? "El precio anterior tiene que ser mayor que el precio actual." : "";
+  er.textContent = m; er.hidden = !m; if (m) { er.scrollIntoView({ block: "center" }); return; }
+  const b = e.submitter; if (b) b.disabled = true;
+  try { await conTiempo(setDoc(doc(db, "productos", ed.id || nuevoId()), { ...p, orden: p.orden ?? (prods.at(-1)?.orden ?? -1) + 1 })); ed.quitadas.forEach(borrarFoto); ed = null; pintar(); scrollTo(0, 0); aviso(p.publicado ? "Guardado: ya se ve en la tienda" : "Borrador guardado"); }
+  catch (x) { falla(x); if (b) b.disabled = false; }
+});
+$("#bGuardar").onclick = async e => {
+  const b = e.target, limpio = structuredClone(cfg); b.disabled = true;
+  LISTAS.forEach(([k]) => limpio[k] = limpio[k].filter(x => x.t?.trim())); ["pagos", "entregas"].forEach(k => limpio[k] = limpio[k].filter(x => x.trim())); limpio.categorias = limpio.categorias.filter(c => c.n.trim());
+  try { await conTiempo(setDoc(doc(db, "config", "tienda"), limpio)); cfg = limpio; sucio = false; $("#barra").hidden = true; pintar(); aviso("Cambios guardados: ya se ven en la tienda"); } catch (x) { falla(x); }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>
