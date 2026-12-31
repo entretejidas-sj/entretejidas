@@ -722,9 +722,12 @@ $$(".ver").forEach(e => aparece.observe(e));
 /* ---------- Datos en vivo ---------- */
 const todo = () => { pintarTextos(); pintarCatalogo(); pintarOfertas(); contadores(); escena(); };
 todo();
+// Si el servidor no contesta, no dejamos los recuadros vacíos para siempre
+setTimeout(() => { if (prods === null) { prods = []; pintarCatalogo(); pintarOfertas(); prods = null; } }, 12000);
 onSnapshot(doc(db, "config", "tienda"), s => { if (s.exists()) { cfg = completar(s.data()); guardar("ent_config", s.data()); todo(); } }, e => console.warn("Config:", e.code));
-onSnapshot(query(collection(db, "productos"), where("publicado", "==", true)), s => {
+onSnapshot(query(collection(db, "productos"), where("publicado", "==", true)), { includeMetadataChanges: true }, s => {
   if (s.empty && s.metadata.fromCache && navigator.onLine) return; // espera la respuesta del servidor
+  if (prods && !s.docChanges().length) return; // solo cambió el estado de la conexión
   prods = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
   pintarCatalogo(); pintarOfertas(); contadores();
 }, e => { console.warn("Productos:", e.code); prods = prods || []; pintarCatalogo(); pintarOfertas(); });
