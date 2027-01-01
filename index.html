@@ -157,7 +157,7 @@ a{color:inherit}
 .muestras{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .mue{position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,33,16,.2);background:#ddd;transition:transform .15s}
 .mue img{width:100%;height:100%;object-fit:cover}
-.mue img.z{scale:3.2}
+.mue img.z{scale:6.5;transform-origin:56.5% 67%}
 .mue:hover{transform:scale(1.1)}
 .mue::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,33,16,.25)}
 .mue[aria-pressed=true]{outline:3px solid var(--verde);outline-offset:3px}
@@ -178,8 +178,9 @@ a{color:inherit}
 .pie1[aria-pressed=true]{border-color:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde);background:#F3EEDF}
 .pie1:disabled{opacity:.5;cursor:not-allowed}
 .mira{display:none}
-@media(max-width:760px){.mira:not([hidden]){display:block;width:100%;height:150px;object-fit:cover;object-position:50% 42%;border-radius:14px}.info .mue{width:42px;height:42px}}
-.cab1{width:36px;height:36px;border-radius:50%;flex:none;overflow:hidden;box-shadow:inset -3px -4px 7px rgba(0,20,10,.28),inset 3px 4px 6px rgba(255,255,255,.55),0 0 0 1px rgba(0,33,16,.18);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 30%),var(--c)}
+@media(max-width:760px){.mira:not([hidden]){display:block;width:100%;height:190px;object-fit:cover;object-position:50% 82%;border-radius:14px}.info .mue{width:42px;height:42px}}
+.cab1{width:36px;height:36px;border-radius:50%;flex:none;overflow:hidden;box-shadow:inset -3px -4px 7px rgba(0,20,10,.28),inset 3px 4px 6px rgba(255,255,255,.55),0 0 0 1px rgba(0,33,16,.18);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 30%),linear-gradient(118deg,transparent 54%,var(--v) 57% 61%,transparent 66%),var(--c)}
+.pie1.mas{justify-content:center;font-weight:700;color:var(--verde);border-style:dashed}
 .cab1 img{width:100%;height:100%;object-fit:cover}
 
 /* Ofertas */
@@ -231,13 +232,21 @@ a{color:inherit}
 .pied{position:relative;padding-block:clamp(90px,11vw,160px)}
 .pied .onda.arriba{top:-1px;fill:var(--crema);transform:scaleY(-1)}
 .pied .onda.abajo{bottom:-1px;fill:var(--crema)}
-.gemas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:44px 30px;margin-top:46px}
-@media(max-width:560px){.gemas{grid-template-columns:1fr 1fr;gap:34px 16px}.gema svg{width:78px;height:100px}}
-.gema{text-align:center}
-.gema svg{width:96px;height:124px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));transition:transform .5s}
+.gemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:26px 12px;margin-top:40px}
+@media(max-width:560px){.gemas{grid-template-columns:repeat(3,1fr);gap:22px 8px}}
+.gema{text-align:center;color:var(--papel);padding:6px 4px;border-radius:14px;display:flex;flex-direction:column;align-items:center}
+.gema span{margin-top:10px;font-weight:600;font-size:.92rem;line-height:1.25;border-bottom:2px solid transparent;padding-bottom:3px}
+.gema[aria-expanded=true] span{border-color:var(--mostaza)}
+.gema[aria-expanded=true] svg{transform:translateY(-6px);filter:drop-shadow(0 0 16px rgba(255,214,120,.55))}
+.signif{grid-column:1/-1;position:relative;display:flex;gap:clamp(18px,4vw,44px);align-items:center;background:var(--musgo);border-radius:20px;padding:clamp(22px,3.4vw,38px);animation:entra .35s ease-out}
+.signif::before{content:"";position:absolute;top:-10px;left:var(--flecha);margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:var(--musgo)}
+.signif>svg{width:clamp(92px,13vw,150px);height:auto;flex:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.signif h3{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.signif p{max-width:62ch;margin:8px 0 18px;color:rgba(247,243,233,.92)}
+@media(max-width:560px){.signif{flex-direction:column;text-align:center;gap:12px}}
+.pied .aviso{color:rgba(247,243,233,.72);margin-top:30px;max-width:70ch}
+.gema svg{width:66px;height:85px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));transition:transform .5s}
 .gema:hover svg{transform:translateY(-8px) rotate(-4deg)}
-.gema h3{margin-top:14px}
-.gema p{margin:6px auto 0;max-width:26ch;color:rgba(247,243,233,.86)}
 
 /* Cuidados y preguntas */
 .doble{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,7vw,100px);padding-block:clamp(50px,7vw,90px) clamp(80px,10vw,140px)}
@@ -421,7 +430,7 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:.94
 
 <section class="pied oscuro" id="piedras">
   <svg class="onda arriba" aria-hidden="true"><use href="#onda"/></svg>
-  <div class="ancho"><div class="ver"><p class="antes" data-t="piAntes"></p><h2 data-t="piTitulo"></h2><p data-t="piTexto" style="max-width:54ch;margin-top:14px"></p></div><div class="gemas" id="gemas"></div></div>
+  <div class="ancho"><div class="ver"><p class="antes" data-t="piAntes"></p><h2 data-t="piTitulo"></h2><p data-t="piTexto" style="max-width:54ch;margin-top:14px"></p></div><div class="gemas" id="gemas"></div><small class="aviso" data-t="piAviso"></small></div>
   <svg class="onda abajo" aria-hidden="true"><use href="#onda"/></svg>
 </section>
 
@@ -445,7 +454,7 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:.94
 <dialog class="cajon" id="cajon" aria-label="Carrito"></dialog>
 
 <script type="module">
-import { db, INICIAL, completar, coloresDe, llevaPiedra, piedrasDe, esc, precio, leer, guardar, cargarFotos, urlFoto } from "./comun.js?v=3";
+import { db, INICIAL, completar, coloresDe, llevaPiedra, piedrasDe, esc, precio, leer, guardar, cargarFotos, urlFoto } from "./comun.js?v=4";
 import { doc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -479,14 +488,31 @@ function pintarTextos() {
   $("#tarj").innerHTML = cfg.tarjetas.map(b => `<div><h3>${esc(T(b.t))}</h3><p>${esc(T(b.d))}</p></div>`).join("");
   $("#cuid").innerHTML = cfg.cuidados.map((b, i) => `<li>${ico(ic[i % 4])}<span>${esc(T(b.t))}</span></li>`).join("");
   $("#preg").innerHTML = cfg.preguntas.map(b => `<details><summary>${esc(T(b.t))}${ico("mas")}</summary><p>${esc(T(b.d))}</p></details>`).join("");
-  $("#gemas").innerHTML = cfg.piedras.map((b, i) => `<div class="gema">${gema(b.c, i)}<h3>${esc(b.t)}</h3><p>${esc(T(b.d))}</p></div>`).join("");
+  pintarGemas();
   banner($("#heroImg"), cfg.banners.hero); banner($("#heroCel"), cfg.banners.heroCel, "srcset");
   banner($("#agua"), cfg.banners.ofertas); banner($("#histImg"), cfg.banners.historia);
 }
-function gema(c, i) {
+// Cristales: al tocar uno se abre su significado justo debajo de su fila
+let cristal = null;
+function pintarGemas() {
+  const L = cfg.gemas.filter(g => g.n && !g.oculta); $("#piedras").hidden = !L.length; if (!L.length) return;
+  if (cristal === null) cristal = L[0].id; else if (cristal && !L.some(g => g.id === cristal)) cristal = "";
+  $("#gemas").innerHTML = L.map((g, i) => `<button class="gema" data-cristal="${esc(g.id)}" aria-expanded="${g.id === cristal}">${gema(g.c, i, g.c2)}<span>${esc(g.n)}</span></button>`).join("");
+  abrirCristal();
+}
+function abrirCristal() {
+  const caja = $("#gemas"), L = [...caja.querySelectorAll(".gema")], i = L.findIndex(b => b.dataset.cristal === cristal); $("#signif")?.remove();
+  L.forEach(b => b.setAttribute("aria-expanded", b.dataset.cristal === cristal)); if (i < 0) return;
+  const col = getComputedStyle(caja).gridTemplateColumns.split(" ").length, g = cfg.gemas.find(x => x.id === cristal), d = document.createElement("div"); d.id = "signif"; d.className = "signif";
+  d.style.setProperty("--flecha", ((i % col) + .5) / col * 100 + "%");
+  d.innerHTML = `${gema(g.c, i, g.c2)}<div><h3>${esc(g.n)}</h3><p>${esc(T(g.d))}</p>${cfg.textos.piBoton ? `<a class="boton oro" target="_blank" rel="noopener" href="${esc(wa(`Hola Entretejidas! Quiero una pieza con ${g.n}`))}">${esc(cfg.textos.piBoton)}</a>` : ""}</div>`;
+  L[Math.min(L.length, (Math.floor(i / col) + 1) * col) - 1].after(d);
+}
+const hex = (c, otro) => /^#[0-9a-f]{6}$/i.test(c || "") ? c : otro;
+function gema(c, i, c2) {
   c = /^#[0-9a-f]{6}$/i.test(c) ? c : "#8FB7A6";
   const f = [["48,4 14,34 40,40", .45], ["48,4 40,40 62,38", .7], ["48,4 62,38 84,30", .2], ["14,34 40,40 34,92", .15], ["40,40 62,38 58,96 34,92", .35], ["62,38 84,30 80,84 58,96", -.12], ["14,34 34,92 48,120", -.18], ["34,92 58,96 48,120", .1], ["58,96 80,84 48,120", -.3]];
-  return `<svg viewBox="0 0 96 124" aria-hidden="true" style="scale:${i % 2 ? "-1 1" : "1 1"}">${f.map(([p, k]) => `<polygon points="${p}" fill="${c}"/><polygon points="${p}" fill="${k > 0 ? "#fff" : "#000"}" opacity="${Math.abs(k)}"/>`).join("")}<path d="M48 4L14 34l34 86 32-36 4-54Z" fill="none" stroke="#fff" stroke-opacity=".5"/></svg>`;
+  return `<svg viewBox="0 0 96 124" aria-hidden="true" style="scale:${i % 2 ? "-1 1" : "1 1"}">${f.map(([p, k]) => `<polygon points="${p}" fill="${c}"/><polygon points="${p}" fill="${k > 0 ? "#fff" : "#000"}" opacity="${Math.abs(k)}"/>`).join("")}${hex(c2) ? `<g fill="none" stroke="${c2}" stroke-linecap="round"><path d="M20 46C34 54 38 66 52 70S74 84 78 82" stroke-width="3.4" opacity=".62"/><path d="M44 8C46 24 56 32 70 44" stroke-width="2.2" opacity=".5"/><path d="M36 88C44 92 46 102 54 106" stroke-width="2.4" opacity=".55"/></g>` : ""}<path d="M48 4L14 34l34 86 32-36 4-54Z" fill="none" stroke="#fff" stroke-opacity=".5"/></svg>`;
 }
 
 /* ---------- Catálogo ---------- */
@@ -576,15 +602,16 @@ function verHilo(id) {
 }
 
 /* ---------- Detalle ---------- */
+const TOPE = 8;
 const det = $("#det"), cajon = $("#cajon");
 function abrir(id) {
   const p = buscar(id); if (!p) return;
   if (cajon.open) cajon.close();
-  const f = p.fotos || [], col = coloresDe(cfg, p), gem = piedrasDe(cfg, p), lleva = llevaPiedra(p), hayGem = gem.some(g => !g.agotado), cerrado = p.agotado || (lleva && !hayGem); let uno = col.length === 1 && !col[0].agotado ? 0 : -1;
+  const f = p.fotos || [], col = coloresDe(cfg, p), gem = piedrasDe(cfg, p), lleva = llevaPiedra(p), hayGem = gem.length > 0, cerrado = p.agotado || (lleva && !hayGem); let uno = col.length === 1 && !col[0].agotado ? 0 : -1;
   det.innerHTML = `<button class="cerrar" data-cerrar aria-label="Cerrar">${ico("x")}</button><div class="detg">
     <div class="galeria"><div class="visor"><img id="gr" alt="${esc(p.nombre)}"><span class="rot" id="rot" hidden></span></div>${f.length > 1 || col.length || gem.length ? `<div class="minis">${f.map((x, i) => `<button data-mini="${i}" aria-label="Foto ${i + 1}" aria-current="${!i}"><img alt="" data-foto="${esc(x)}"></button>`).join("")}</div>` : ""}</div>
     <div class="info"><h2>${esc(p.nombre)}</h2><p class="valor" id="elPrecio" aria-live="polite">${numeros(p)}</p>${p.desc ? `<p class="d">${esc(p.desc)}</p>` : ""}
-      ${lleva && gem.length ? `<fieldset><legend>Piedra: <span id="laPiedra" style="font-weight:400">elegí la tuya</span></legend><small class="aviso" style="margin-top:0">${esc(T(cfg.textos.pdAviso))}</small><div class="piel">${gem.map((g, i) => `<button type="button" class="pie1" data-gema="${i}" aria-pressed="false" ${g.agotado ? "disabled" : ""}><span class="cab1" style="--c:${/^#[0-9a-f]{6}$/i.test(g.c) ? g.c : "#9bb"}">${g.f ? `<img alt="" data-foto="${esc(g.f)}">` : ""}</span><span><b>${esc(g.n)}</b><small>${g.agotado ? "Sin stock" : precio(p.precio + g.precio)}</small></span></button>`).join("")}</div><small class="aviso" id="sentido" aria-live="polite" hidden></small><p class="falta" id="faltaP" role="alert" hidden>Elegí una piedra para agregarlo.</p></fieldset>` : ""}
+      ${lleva && gem.length ? `<fieldset><legend>Piedra: <span id="laPiedra" style="font-weight:400">elegí la tuya</span></legend><small class="aviso" style="margin-top:0">${esc(T(cfg.textos.pdAviso))}</small><div class="piel">${gem.map((g, i) => `<button type="button" class="pie1" data-gema="${i}" aria-pressed="false" ${i >= TOPE && gem.length > TOPE + 2 ? "hidden" : ""}><span class="cab1" style="--c:${hex(g.c, "#9bb")};--v:${hex(g.c2, "#fff")}">${g.f ? `<img alt="" data-foto="${esc(g.f)}">` : ""}</span><span><b>${esc(g.n)}</b><small>${precio(p.precio + g.precio)}</small></span></button>`).join("")}${gem.length > TOPE + 2 ? `<button type="button" class="pie1 mas" data-mas>Ver las ${gem.length} piedras</button>` : ""}</div><small class="aviso" id="sentido" aria-live="polite" hidden></small><p class="falta" id="faltaP" role="alert" hidden>Elegí una piedra para agregarlo.</p></fieldset>` : ""}
       ${col.length ? `<fieldset><legend>Color de hilo: <span id="elColor" style="font-weight:400">${uno === 0 ? esc(col[0].n) : "elegí el tuyo"}</span></legend><img class="mira" id="mira" alt="" hidden><div class="muestras" style="margin-top:12px">${col.map((c, i) => muestra(c, `data-hilo="${i}"`, i === uno)).join("")}</div><p class="falta" id="falta" role="alert" hidden>Elegí un color de hilo para agregarlo.</p>${col.some(c => c.f) ? `<small class="aviso">${esc(T(cfg.textos.hlAviso))}</small>` : ""}</fieldset>` : ""}
       <div class="compra">${cerrado ? `<button class="boton verde" disabled>Agotado por ahora</button>` : `<div class="cant"><button data-paso="-1" aria-label="Quitar uno">−</button><output id="cuantos">1</output><button data-paso="1" aria-label="Sumar uno">+</button></div><button class="boton oro" data-sumar="${esc(p.id)}">Agregar al carrito</button>`}</div>
       <a class="perlas" target="_blank" rel="noopener" href="${esc(wa(`Hola! Me interesa ${p.nombre} y quiero consultar para cambiar el color de las perlas.`))}">Consultar por otro color de perlas</a>
@@ -652,7 +679,9 @@ document.addEventListener("click", e => {
   else if (d.ver) abrir(d.ver);
   else if ("cat" in d) { cat = d.cat; pintarCatalogo(); $(`[data-cat="${CSS.escape(cat)}"]`)?.focus({ preventScroll: true }); empujar(3); }
   else if (d.fav) { favs = favs.includes(d.fav) ? favs.filter(x => x !== d.fav) : [...favs, d.fav]; guardar("ent_favs", favs); $$(".fav").forEach(x => x.setAttribute("aria-pressed", favs.includes(x.dataset.fav))); contadores(); if (cajon.open) pintarFavs(); }
+  else if (d.cristal) { cristal = cristal === d.cristal ? "" : d.cristal; abrirCristal(); const s = $("#signif"); if (s && s.getBoundingClientRect().bottom > innerHeight) s.scrollIntoView({ block: "nearest", behavior: quieto ? "auto" : "smooth" }); }
   else if (d.carta) verHilo(d.carta);
+  else if ("mas" in d) { b.parentElement.querySelectorAll("[hidden]").forEach(x => x.hidden = false); b.previousElementSibling?.focus(); b.remove(); }
   else if (d.hilo) det.hilo(+d.hilo);
   else if (d.gema) det.gema(+d.gema);
   else if (d.giro) { meta = Math.round(meta) + +d.giro; animarRueda(); }
@@ -725,7 +754,7 @@ function escena() {
 }
 function pedir() { if (!pide) { pide = true; requestAnimationFrame(escena); } }
 addEventListener("scroll", () => { const d = scrollY - ultimo; ultimo = scrollY; const r = $("#colgantes").getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0 && Math.abs(d) > 4) empujar(lim(d / 260, -.35, .35)); pedir(); }, { passive: true });
-addEventListener("resize", () => { pedir(); dibujarRueda(); });
+let anchoG = innerWidth; addEventListener("resize", () => { pedir(); dibujarRueda(); if (innerWidth !== anchoG) { anchoG = innerWidth; abrirCristal(); } });
 if (mouse) addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (scrollY < innerHeight) pedir(); }, { passive: true });
 
 // Helechos en primer plano

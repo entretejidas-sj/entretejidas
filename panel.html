@@ -80,6 +80,15 @@ details.hoja>div{padding:0 20px 22px}
 .bol{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,33,16,.25);display:block;flex:none}
 .fh{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--linea);flex-wrap:wrap}
 .fh>span{flex:1;min-width:90px;font-weight:600}
+.formas{display:grid;gap:8px;margin-top:10px}
+.formas label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;cursor:pointer}
+.formas label:has(:checked){border-color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.formas input{width:22px;height:22px;accent-color:var(--verde);flex:none}.formas b,.formas small{display:block}.formas small{color:var(--suave)}
+.gr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-top:1px solid var(--linea);padding:9px 0}
+.gr>input{margin:0!important;width:112px!important;min-height:44px}
+.tengo{display:flex;align-items:center;gap:11px;flex:1;min-width:150px;cursor:pointer;font-weight:600;min-height:44px;line-height:1.25}
+.tengo input{width:24px;height:24px;accent-color:var(--verde);flex:none}.tengo small{display:block;font-weight:400;color:var(--suave)}
+.gd{flex-basis:100%;padding:2px 0 14px}
 .hi{display:grid;grid-template-columns:84px 1fr;gap:14px;border-top:1px solid var(--linea);padding:16px 0}
 .hi>img,.hi>i{width:84px;height:84px;border-radius:12px;object-fit:cover;display:block}
 .guardar{position:fixed;left:0;right:0;bottom:0;background:var(--verde);color:var(--crema);padding:14px 20px;z-index:9;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
@@ -110,7 +119,7 @@ details.hoja>div{padding:0 20px 22px}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script type="module">
-import { app, db, GRUPOS, LISTAS, INICIAL, completar, hiloPorNombre, llevaPiedra, piedrasDe, esc, precio, cargarFotos } from "./comun.js?v=3";
+import { app, db, GRUPOS, LISTAS, INICIAL, completar, hiloPorNombre, llevaPiedra, piedrasDe, formaDe, hayEn, esc, precio, cargarFotos } from "./comun.js?v=4";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { doc, collection, onSnapshot, setDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -128,7 +137,7 @@ onAuthStateChanged(auth, u => {
   $("#entrar").hidden = !!u; $("#panel").hidden = !u; cortar.forEach(f => f()); cortar = []; listos = false;
   if (!u) { sucio = false; $("#barra").hidden = true; return; }
   cortar.push(onSnapshot(doc(db, "config", "tienda"), s => { if (!sucio) { cfg = completar(s.exists() ? s.data() : null); if (tab !== "productos") pintar(); } }, falla));
-  cortar.push(onSnapshot(collection(db, "productos"), { includeMetadataChanges: true }, s => { const antes = listos; prods = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)); listos = !s.metadata.fromCache || !s.empty; if (antes && !s.docChanges().length) return; if (tab === "productos" && !ed) pintar(); }, e => { listos = true; aviso("No se pudieron leer los productos: revisá que las reglas de Firebase tengan el User UID de este usuario.", true); }));
+  cortar.push(onSnapshot(collection(db, "productos"), { includeMetadataChanges: true }, s => { const antes = listos; prods = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)); listos = !s.metadata.fromCache || !s.empty; if (antes && !s.docChanges().length) return; if ((tab === "productos" && !ed) || (tab === "gemas" && !antes)) pintar(); }, e => { listos = true; aviso("No se pudieron leer los productos: revisá que las reglas de Firebase tengan el User UID de este usuario.", true); }));
   pintar();
 });
 const errL = m => { $("#errLogin").textContent = m; $("#errLogin").hidden = !m; };
@@ -190,11 +199,13 @@ function vEditor() {
     ${p.todosHilos || p.hilos.length ? `<details style="margin-top:14px" id="dHilos" ${ed.abre ? "open" : ""}><summary style="cursor:pointer;font-weight:700;padding:10px 0">Fotos de la pieza en cada color (opcional)</summary><small>Si subís una, aparece al tocar ese color. Si no, se muestra la foto del hilo.</small>
       ${cfg.hilos.filter(h => p.todosHilos || p.hilos.includes(h.id)).map(h => `<div class="fh">${p.fotosHilo[h.id] ? `<img class="bol" style="border-radius:10px" alt="" data-foto="${esc(p.fotosHilo[h.id])}">` : bola(h)}<span>${esc(h.n)}</span><label class="b ch">${p.fotosHilo[h.id] ? "Cambiar" : "Subir foto"}<input type="file" accept="image/*" data-fh="${esc(h.id)}"></label>${p.fotosHilo[h.id] ? `<button type="button" class="b r" data-a="fhQuitar" data-id="${esc(h.id)}">Quitar</button>` : ""}</div>`).join("")}</details>` : ""}
     <label class="c">Otros colores, sin foto (opcional)<small>Separados por coma.</small><input type="text" data-p="colores" value="${esc((p.colores || []).join(", "))}"></label>
-    <h3 style="margin-top:26px">Piedras a elección</h3><small>Solo para piezas en las que la clienta elige la piedra. Si la pieza no lleva piedra, o ya viene con una fija, no marques nada.</small>
-    <label class="chk"><input type="checkbox" id="todasPiedras" ${p.todasPiedras ? "checked" : ""}><span><b>Todas las piedras</b><small>Se ofrecen todas las que tengan precio en la pestaña Piedras.</small></span></label>
-    ${p.todasPiedras ? "" : `<div class="paleta">${cfg.gemas.map(g => `<label><input type="checkbox" data-pz="${esc(g.id)}" ${p.piedras.includes(g.id) ? "checked" : ""}>${bolaG(g)}${esc(g.n)}</label>`).join("")}</div>`}
-    ${llevaPiedra(p) ? `<div class="av" id="cuentas">${cuentas(p)}</div><details style="margin-top:14px" id="dGemas" ${ed.abreG ? "open" : ""}><summary style="cursor:pointer;font-weight:700;padding:10px 0">Fotos de la pieza con cada piedra (opcional)</summary>
-      ${cfg.gemas.filter(g => p.todasPiedras || p.piedras.includes(g.id)).map(g => `<div class="fh">${p.fotosPiedra[g.id] ? `<img class="bol" style="border-radius:10px" alt="" data-foto="${esc(p.fotosPiedra[g.id])}">` : bolaG(g)}<span>${esc(g.n)}</span><label class="b ch">${p.fotosPiedra[g.id] ? "Cambiar" : "Subir foto"}<input type="file" accept="image/*" data-fg="${esc(g.id)}"></label>${p.fotosPiedra[g.id] ? `<button type="button" class="b r" data-a="fgQuitar" data-id="${esc(g.id)}">Quitar</button>` : ""}</div>`).join("")}</details>` : ""}
+    <h3 style="margin-top:26px">¿La clienta elige la piedra?</h3>
+    <div class="formas">${[{ id: "", n: "No, o ya viene con una fija" }, ...cfg.formas].map(f => `<label><input type="radio" name="forma" value="${esc(f.id)}" ${f.id === (llevaPiedra(p) ? formaDe(cfg, p).id : "") ? "checked" : ""}><span><b>${f.id ? "Sí: " : ""}${esc(f.n)}</b>${f.id ? `<small>${cuantas(f.id)} para elegir hoy</small>` : ""}</span></label>`).join("")}</div>
+    ${llevaPiedra(p) ? `<div class="av" id="cuentas">${cuentas(p)}</div>
+    <details style="margin-top:10px" id="dSolo" ${p.piedras.length || ed.abreS ? "open" : ""}><summary style="cursor:pointer;font-weight:700;padding:10px 0">Ofrecer solo algunas (opcional)</summary><small>Si no marcás ninguna, se ofrecen todas las disponibles de la lista.</small>
+      <div class="paleta">${cfg.gemas.filter(g => hayEn(g, formaDe(cfg, p).id) || p.piedras.includes(g.id)).map(g => `<label><input type="checkbox" data-pz="${esc(g.id)}" ${p.piedras.includes(g.id) ? "checked" : ""}>${bolaG(g)}${esc(g.n)}</label>`).join("")}</div></details>
+    <details id="dGemas" ${ed.abreG ? "open" : ""}><summary style="cursor:pointer;font-weight:700;padding:10px 0">Fotos de la pieza con cada piedra (opcional)</summary>
+      ${cfg.gemas.filter(g => p.piedras.length ? p.piedras.includes(g.id) : hayEn(g, formaDe(cfg, p).id)).map(g => `<div class="fh">${p.fotosPiedra[g.id] ? `<img class="bol" style="border-radius:10px" alt="" data-foto="${esc(p.fotosPiedra[g.id])}">` : bolaG(g)}<span>${esc(g.n)}</span><label class="b ch">${p.fotosPiedra[g.id] ? "Cambiar" : "Subir foto"}<input type="file" accept="image/*" data-fg="${esc(g.id)}"></label>${p.fotosPiedra[g.id] ? `<button type="button" class="b r" data-a="fgQuitar" data-id="${esc(g.id)}">Quitar</button>` : ""}</div>`).join("")}</details>` : ""}
     <label class="c">Descripción<textarea data-p="desc">${esc(p.desc)}</textarea></label>
     <label class="chk"><input type="checkbox" data-p="oferta" ${p.oferta ? "checked" : ""}><span><b>En oferta</b><small>Aparece en la rueda del baúl de las ofertas. Si ponés precio anterior, aparece igual.</small></span></label>
     <label class="chk"><input type="checkbox" data-p="agotado" ${p.agotado ? "checked" : ""}><span><b>Agotado</b><small>Se sigue viendo, pero no se puede comprar.</small></span></label>
@@ -203,19 +214,31 @@ function vEditor() {
     <div class="f" style="margin-top:20px"><button class="b p" ${ed.sube ? "disabled" : ""}>Guardar producto</button><button type="button" class="b" data-a="cancelar">Cancelar</button>${ed.nuevo ? "" : `<button type="button" class="b r" data-a="borrar">Borrar producto</button>`}</div></form>`;
 }
 const porLink = (k, n) => `<label class="c">${n}<small>Tiene que ser el link directo de la imagen y empezar con https. También sirve el nombre de un archivo que hayas subido a GitHub.</small></label><div class="f" style="flex-wrap:nowrap;margin-top:5px"><input type="text" inputmode="url" data-link="${k}" aria-label="${n}" placeholder="https://..." style="margin:0"><button type="button" class="b ch" data-a="usarLink" data-k="${k}">Usar</button></div>`;
-const bolaG = g => g.f ? `<img class="bol" alt="" data-foto="${esc(g.f)}">` : `<i class="bol" style="background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 32%),${esc(g.c)}"></i>`;
-// Muestra en el editor cómo queda el precio final con cada piedra
+const bolaG = g => g.f ? `<img class="bol" alt="" data-foto="${esc(g.f)}">` : `<i class="bol" style="background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 32%),linear-gradient(118deg,transparent 54%,${esc(g.c2 || g.c)} 57% 62%,transparent 66%),${esc(g.c)}"></i>`;
+const cuantas = f => { const n = cfg.gemas.filter(g => hayEn(g, f)).length; return n === 1 ? "1 piedra" : n + " piedras"; };
+// Muestra en el editor cómo queda el precio final, agrupado por valor
 function cuentas(p) {
-  const L = cfg.gemas.filter(g => p.todasPiedras || p.piedras.includes(g.id));
-  return `<b>Así lo ve la clienta:</b><br>` + L.map(g => `${esc(g.n)}: ${typeof g.precio !== "number" ? "no se ofrece, falta su precio en la pestaña Piedras" : g.agotado ? "sin stock" : p.precio ? `<b>${precio(p.precio + g.precio)}</b>` : "falta el precio del macramé"}`).join("<br>");
+  const L = piedrasDe(cfg, p); if (!L.length) return `<b>Todavía no hay piedras disponibles en esta lista.</b><br>Marcalas y poneles precio en la pestaña Piedras.`;
+  if (!p.precio) return "<b>Falta el precio del macramé.</b>";
+  const m = new Map(); L.forEach(g => m.set(g.precio, [...(m.get(g.precio) || []), g.n]));
+  return `<b>Así lo ve la clienta:</b><br>` + [...m].sort((a, b) => a[0] - b[0]).map(([x, n]) => `<b>${precio(p.precio + x)}</b>: ${esc(n.join(", "))}`).join("<br>");
 }
+let lista = "entera", gAbierta = "";
 function vGemas() {
-  return `<div class="f" style="justify-content:space-between"><h2>Piedras</h2><button class="b p" data-a="gMas">Agregar piedra</button></div><p>Poné acá cuánto sale cada piedra. En la tienda se suma al precio del macramé y la clienta ve solo el total.</p><p style="margin-top:8px">Una piedra sin precio no se ofrece.</p>
-  <div class="hoja" style="padding-block:4px">${cfg.gemas.map((g, i) => `<div class="hi" ${i ? "" : `style="border:0"`}>${g.f ? `<img alt="" data-foto="${esc(g.f)}">` : `<i style="border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 30%),${esc(g.c)};box-shadow:0 0 0 1px rgba(0,33,16,.2)"></i>`}<div>
-    <div class="dos"><label class="c" style="margin:0">Nombre<input type="text" data-gk="n" data-i="${i}" value="${esc(g.n)}"></label><label class="c" style="margin:0">Precio de la piedra<input type="number" inputmode="numeric" min="0" data-gk="precio" data-i="${i}" value="${g.precio ?? ""}" placeholder="Falta el precio"></label></div>
-    <label class="c" style="margin-top:8px">Significado<input type="text" data-gk="d" data-i="${i}" value="${esc(g.d)}"></label>
-    <div class="f" style="margin-top:8px"><input type="color" data-gk="c" data-i="${i}" value="${esc(g.c)}" aria-label="Color de ${esc(g.n)}" style="margin:0"><label class="b ch">${g.f ? "Cambiar foto" : "Subir foto"}<input type="file" accept="image/*" data-gf="${i}"></label></div>
-    <div class="f" style="gap:4px 14px"><label class="chk" style="margin-top:8px"><input type="checkbox" data-gk="agotado" data-i="${i}" ${g.agotado ? "checked" : ""}><span>Sin stock</span></label><button class="b r" data-a="gMover" data-i="${i}" ${i ? "" : "disabled"} style="color:var(--verde)">Mover arriba</button><button class="b r" data-a="gBorrar" data-i="${i}">Quitar</button></div></div></div>`).join("")}</div>`;
+  if (!cfg.formas.some(f => f.id === lista)) lista = cfg.formas[0].id; const F = cfg.formas.find(f => f.id === lista);
+  return `<div class="f" style="justify-content:space-between"><h2>Piedras</h2><button class="b p" data-a="gMas">Agregar piedra</button></div>
+  <p>Elegí una lista y marcá las piedras que tenés hoy. Todos los collares que usen esa lista se actualizan solos.</p>
+  <div class="f" style="margin-top:16px" role="group" aria-label="Lista">${cfg.formas.map(f => `<button class="b ${f.id === lista ? "p" : ""}" data-a="gLista" data-id="${esc(f.id)}" aria-pressed="${f.id === lista}">${esc(f.n)} · ${cuantas(f.id)}</button>`).join("")}</div>
+  <div class="hoja"><label class="c" style="margin:0">Nombre de esta lista<input type="text" data-fn="${esc(lista)}" value="${esc(F.n)}"></label>
+    <div class="f" style="margin-top:14px"><button class="b ch" data-a="gTodas">Tengo todas</button><button class="b ch" data-a="gNada">Desmarcar todas</button></div>
+    <label class="c">Mismo precio para todas las marcadas<small>Se suma al precio del macramé. Poné 0 si no cambia el valor.</small></label><div class="f" style="flex-wrap:nowrap;margin-top:5px"><input type="number" inputmode="numeric" min="0" id="mismo" placeholder="Ej: 2000" style="margin:0;max-width:180px" aria-label="Mismo precio para todas las marcadas"><button class="b ch" data-a="gMismo">Aplicar</button></div></div>
+  <div class="hoja" style="padding-block:6px">${cfg.gemas.map((g, i) => { const e = g.en?.[lista] || {}; return `<div class="gr" ${i ? "" : `style="border:0"`}><label class="tengo"><input type="checkbox" data-gs="${i}" ${e.s ? "checked" : ""}>${bolaG(g)}<span>${esc(g.n || "Sin nombre")}</span></label><input type="number" inputmode="numeric" min="0" data-gp="${i}" value="${e.p ?? ""}" placeholder="Precio" aria-label="Precio de ${esc(g.n)}"><button class="b r" style="color:var(--verde)" data-a="gEditar" data-id="${esc(g.id)}" aria-expanded="${gAbierta === g.id}">${gAbierta === g.id ? "Cerrar" : "Editar"}</button>
+    ${gAbierta === g.id ? `<div class="gd"><label class="c">Nombre<input type="text" data-gk="n" data-i="${i}" value="${esc(g.n)}"></label><label class="c">Significado<textarea data-gk="d" data-i="${i}">${esc(g.d)}</textarea></label>
+      <div class="f"><label class="c">Color<input type="color" data-gk="c" data-i="${i}" value="${esc(g.c)}"></label><label class="c">Vetas<input type="color" data-gk="c2" data-i="${i}" value="${esc(g.c2 || "#ffffff")}"></label><label class="b ch" style="align-self:flex-end">${g.f ? "Cambiar foto" : "Subir foto"}<input type="file" accept="image/*" data-gf="${i}"></label>${g.f ? `<button class="b r" style="align-self:flex-end" data-a="gSinFoto" data-i="${i}">Quitar foto</button>` : ""}</div>
+      <label class="chk"><input type="checkbox" data-gk="oculta" data-i="${i}" ${g.oculta ? "checked" : ""}><span>No mostrar en la sección de significados</span></label>
+      <div class="f" style="margin-top:8px"><button class="b r" data-a="gMover" data-i="${i}" ${i ? "" : "disabled"} style="color:var(--verde)">Mover arriba</button><button class="b r" data-a="gBorrar" data-i="${i}">Borrar piedra</button></div></div>` : ""}</div>`; }).join("")}</div>
+  <h3 style="margin-top:30px">¿Qué collares usan "${esc(F.n)}"?</h3><p>Marcalos acá de una sola vez. Revisá que el precio sea <b>solo el del macramé</b>, porque la piedra se suma aparte. Esto se guarda en el momento.</p>
+  <div class="hoja" style="padding-block:6px">${prods.length ? prods.map((p, i) => { const u = llevaPiedra(p) && formaDe(cfg, p).id === lista, otra = llevaPiedra(p) && !u; return `<div class="gr" ${i ? "" : `style="border:0"`}><label class="tengo"><input type="checkbox" data-pf="${esc(p.id)}" ${u ? "checked" : ""}>${p.fotos?.[0] ? `<img class="bol" style="border-radius:10px" alt="" data-foto="${esc(p.fotos[0])}">` : `<i class="bol" style="border-radius:10px;background:#E9E3D3"></i>`}<span>${esc(p.nombre)}${otra ? `<small>Usa ${esc(formaDe(cfg, p).n)}</small>` : ""}</span></label><input type="number" inputmode="numeric" min="1" data-pq="${esc(p.id)}" value="${p.precio || ""}" placeholder="Precio" aria-label="Precio del macramé de ${esc(p.nombre)}"></div>`; }).join("") : "<p>Todavía no hay productos.</p>"}</div>`;
 }
 const bola = h => h.auto ? `<i class="bol" style="background:${esc(h.c)}"></i>` : h.f ? `<img class="bol" alt="" data-foto="${esc(h.f)}">` : `<i class="bol" style="background:${esc(h.c)}"></i>`;
 function vHilos() {
@@ -232,7 +255,7 @@ async function pintarCarretel(hex) {
   const px = i => { const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return [c, x, x.getImageData(0, 0, c.width, c.height)]; };
   molde ||= Promise.all([abrir("hilo-base.jpg"), abrir("hilo-mascara.png")]); let b, m; try { [b, m] = await molde; } catch (e) { molde = null; throw e; }
   const [c, x, D] = px(b), M = px(m)[2].data, d = D.data, k = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), lum = k[0] * .3 + k[1] * .59 + k[2] * .11;
-  for (let i = 0; i < d.length; i += 4) { const a = M[i] / 255; if (!a) continue; const s = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255 / 0.6906666666666667;
+  for (let i = 0; i < d.length; i += 4) { const a = M[i] / 255; if (!a) continue; const s = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255 / 0.6461176470588235;
     for (let j = 0; j < 3; j++) { let o = k[j] * Math.pow(Math.min(s, 1), 1.15); o += Math.max(Math.min(s, 1.6) - 1, 0) * (1 - o) * (lum > .3 ? .42 : .3); d[i + j] = d[i + j] * (1 - a) + Math.min(1, o) * 255 * a; } }
   x.putImageData(D, 0, 0); return new Promise(r => c.toBlob(r, "image/jpeg", .9));
 }
@@ -277,9 +300,14 @@ const acc = {
   fIzq(d) { mover(ed.p.fotos, +d.i, -1); pintar(); }, fDer(d) { mover(ed.p.fotos, +d.i, 1); pintar(); },
   fBorrar(d) { ed.quitadas.push(...ed.p.fotos.splice(+d.i, 1)); pintar(); },
   fgQuitar(d) { ed.quitadas.push(ed.p.fotosPiedra[d.id]); delete ed.p.fotosPiedra[d.id]; ed.abreG = true; pintar(); },
-  gMas() { cfg.gemas.unshift({ id: "g" + nuevoId(), n: "", c: "#7FA79A", d: "", precio: null }); marcar(); pintar(); $("[data-gk=n]").focus(); },
+  gMas() { const id = "g" + nuevoId(); cfg.gemas.unshift({ id, n: "", c: "#7FA79A", c2: "#DDEBE4", d: "", en: {} }); gAbierta = id; marcar(); pintar(); $("[data-gk=n]").focus(); },
+  gLista(d) { lista = d.id; pintar(); }, gEditar(d) { gAbierta = gAbierta === d.id ? "" : d.id; pintar(); },
+  gTodas() { cfg.gemas.forEach(g => { (g.en ||= {})[lista] = { p: null, ...g.en?.[lista], s: true }; }); marcar(); pintar(); },
+  gNada() { cfg.gemas.forEach(g => { if (g.en?.[lista]) g.en[lista].s = false; }); marcar(); pintar(); },
+  gMismo() { const v = $("#mismo").value; if (v === "") return $("#mismo").focus(); const L = cfg.gemas.filter(g => g.en?.[lista]?.s); if (!L.length) return aviso("Primero marcá las piedras que tenés.", true); L.forEach(g => g.en[lista].p = Math.max(0, Math.round(+v))); marcar(); pintar(); aviso(`Precio puesto en ${L.length} piedras. Acordate de guardar.`); },
+  gSinFoto(d) { delete cfg.gemas[+d.i].f; marcar(); pintar(); },
   gMover(d) { mover(cfg.gemas, +d.i, -1); marcar(); pintar(); },
-  gBorrar(d) { const g = cfg.gemas[+d.i]; if (!confirm(`¿Quitar "${g.n || "sin nombre"}"? Deja de ofrecerse en todos los productos. Si es por unos días, conviene marcarla Sin stock.`)) return; cfg.gemas.splice(+d.i, 1); marcar(); pintar(); },
+  gBorrar(d) { const g = cfg.gemas[+d.i]; if (!confirm(`¿Quitar "${g.n || "sin nombre"}"? Deja de ofrecerse en todos los productos. Si es por falta de stock, alcanza con desmarcarla.`)) return; cfg.gemas.splice(+d.i, 1); marcar(); pintar(); },
   fhQuitar(d) { ed.quitadas.push(ed.p.fotosHilo[d.id]); delete ed.p.fotosHilo[d.id]; pintar(); },
   hMas() { cfg.hilos.unshift({ id: "h" + nuevoId(), n: "", c: "#7A1F2B", f: "" }); marcar(); pintar(); $("[data-hn='0']").focus(); },
   hMover(d) { mover(cfg.hilos, +d.i, -1); marcar(); pintar(); },
@@ -319,7 +347,10 @@ document.addEventListener("toggle", e => { const g = e.target.dataset?.g; if (g)
 document.addEventListener("input", e => {
   const t = e.target, d = t.dataset;
   if (d.p) ed.p[d.p] = t.type === "checkbox" ? t.checked : t.type === "number" ? (t.value ? Math.round(+t.value) : null) : d.p === "colores" ? t.value.split(",").map(x => x.trim()).filter(Boolean) : t.value;
-  else if (d.gk) { const g = cfg.gemas[+d.i]; if (d.gk === "agotado") t.checked ? g.agotado = true : delete g.agotado; else g[d.gk] = d.gk === "precio" ? (t.value === "" ? null : Math.max(0, Math.round(+t.value))) : t.value; marcar(); }
+  else if (d.gk) { const g = cfg.gemas[+d.i]; if (d.gk === "oculta") t.checked ? g.oculta = true : delete g.oculta; else g[d.gk] = t.value; marcar(); }
+  else if (d.gs) { const g = cfg.gemas[+d.gs]; (g.en ||= {})[lista] = { p: null, ...g.en?.[lista], s: t.checked }; marcar(); }
+  else if (d.gp) { const g = cfg.gemas[+d.gp]; const v = t.value === "" ? null : Math.max(0, Math.round(+t.value)); (g.en ||= {})[lista] = { s: false, ...g.en?.[lista], p: v }; if (v !== null && !g.en[lista].s) { g.en[lista].s = true; $(`[data-gs="${d.gp}"]`).checked = true; } marcar(); }
+  else if (d.fn) { cfg.formas.find(f => f.id === d.fn).n = t.value; marcar(); }
   else if (d.x) { cfg.textos[d.x] = t.value; marcar(); }
   else if (d.l) { d.k ? cfg[d.l][+d.i][d.k] = t.value : cfg[d.l][+d.i] = t.value; marcar(); }
   else if (d.hn) { cfg.hilos[+d.hn].n = t.value; marcar(); }
@@ -331,8 +362,14 @@ document.addEventListener("input", e => {
 document.addEventListener("change", async e => {
   const t = e.target;
   if (ed && t.dataset.h) { const l = ed.p.hilos, h = t.dataset.h; ed.abre = $("#dHilos")?.open; t.checked ? l.push(h) : l.splice(l.indexOf(h), 1); pintar(); $(`[data-h="${h}"]`)?.focus({ preventScroll: true }); return; }
-  if (ed && t.dataset.pz) { const l = ed.p.piedras, h = t.dataset.pz; ed.abre = $("#dHilos")?.open; ed.abreG = $("#dGemas")?.open; t.checked ? l.push(h) : l.splice(l.indexOf(h), 1); pintar(); $(`[data-pz="${h}"]`)?.focus({ preventScroll: true }); return; }
-  if (ed && t.id === "todasPiedras") { ed.p.todasPiedras = t.checked; ed.abre = $("#dHilos")?.open; pintar(); $("#todasPiedras").focus({ preventScroll: true }); return; }
+  if (ed && t.dataset.pz) { const l = ed.p.piedras, h = t.dataset.pz; ed.abre = $("#dHilos")?.open; ed.abreG = $("#dGemas")?.open; ed.abreS = true; t.checked ? l.push(h) : l.splice(l.indexOf(h), 1); pintar(); $(`[data-pz="${h}"]`)?.focus({ preventScroll: true }); return; }
+  if (ed && t.name === "forma") { ed.p.forma = t.value; ed.p.todasPiedras = false; if (!t.value) ed.p.piedras = []; ed.abre = $("#dHilos")?.open; pintar(); $("[name=forma]:checked").focus({ preventScroll: true }); return; }
+  if (t.dataset.pf || t.dataset.pq) {
+    const id = t.dataset.pf || t.dataset.pq, p = prods.find(x => x.id === id), x = t.dataset.pf ? { forma: t.checked ? lista : "", piedras: [], todasPiedras: false } : { precio: Math.round(+t.value) };
+    if (t.dataset.pq && !(x.precio > 0)) { t.value = p.precio || ""; return aviso("El precio tiene que ser mayor que 0.", true); }
+    try { await conTiempo(writeBatch(db).update(doc(db, "productos", id), x).commit()); Object.assign(p, x); aviso(t.dataset.pq ? `${p.nombre}: precio guardado` : t.checked ? `${p.nombre}: ahora se elige la piedra` : `${p.nombre}: sin piedra a elección`); } catch (e2) { falla(e2); if (t.dataset.pf) t.checked = !t.checked; else t.value = p.precio || ""; }
+    return;
+  }
   if (ed && t.dataset.p === "precio" && $("#cuentas")) { $("#cuentas").innerHTML = cuentas(ed.p); return; }
   if (ed && t.id === "todosHilos") { ed.p.todosHilos = t.checked; ed.abre = $("#dHilos")?.open; pintar(); $("#todosHilos").focus({ preventScroll: true }); return; }
   if (t.type !== "file" || !t.files.length) return; const fs = [...t.files];
@@ -351,7 +388,7 @@ document.addEventListener("change", async e => {
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset?.link) { e.preventDefault(); $(`[data-a=usarLink][data-k="${e.target.dataset.link}"]`).click(); } });
 document.addEventListener("submit", async e => {
   if (e.target.id !== "fProd") return; e.preventDefault(); const p = ed.p, er = $("#errProd"); p.nombre = p.nombre.trim();
-  const m = !p.nombre ? "Falta el nombre." : p.publicado && !(p.precio > 0) ? "Para publicarlo falta el precio." : p.publicado && llevaPiedra(p) && !piedrasDe(cfg, p).length ? "Las piedras que marcaste no tienen precio. Cargalo primero en la pestaña Piedras." : p.publicado && !p.fotos.length ? "Para publicarlo agregá al menos una foto." : p.antes && p.precio && p.antes <= p.precio ? "El precio anterior tiene que ser mayor que el precio actual." : "";
+  const m = !p.nombre ? "Falta el nombre." : p.publicado && !(p.precio > 0) ? "Para publicarlo falta el precio." : p.publicado && llevaPiedra(p) && !piedrasDe(cfg, p).length ? "Esa lista todavía no tiene piedras con precio. Marcalas primero en la pestaña Piedras." : p.publicado && !p.fotos.length ? "Para publicarlo agregá al menos una foto." : p.antes && p.precio && p.antes <= p.precio ? "El precio anterior tiene que ser mayor que el precio actual." : "";
   er.textContent = m; er.hidden = !m; if (m) { er.scrollIntoView({ block: "center" }); return; }
   const b = e.submitter; if (b) b.disabled = true;
   try { await conTiempo(setDoc(doc(db, "productos", ed.id || nuevoId()), { ...p, orden: p.orden ?? (prods.at(-1)?.orden ?? -1) + 1 })); ed.quitadas.forEach(borrarFoto); ed = null; pintar(); scrollTo(0, 0); aviso(p.publicado ? "Guardado: ya se ve en la tienda" : "Borrador guardado"); }
@@ -359,8 +396,8 @@ document.addEventListener("submit", async e => {
 });
 $("#bGuardar").onclick = async e => {
   const b = e.target, limpio = structuredClone(cfg); b.disabled = true;
-  LISTAS.forEach(([k]) => limpio[k] = limpio[k].filter(x => x.t?.trim())); ["pagos", "entregas"].forEach(k => limpio[k] = limpio[k].filter(x => x.trim())); limpio.categorias = limpio.categorias.filter(c => c.n.trim()); limpio.hilos = limpio.hilos.filter(h => h.n.trim()); limpio.gemas = limpio.gemas.filter(g => g.n.trim());
-  try { await conTiempo(setDoc(doc(db, "config", "tienda"), limpio)); cfg = limpio; sucio = false; $("#barra").hidden = true; pintar(); aviso("Cambios guardados: ya se ven en la tienda"); } catch (x) { falla(x); }
+  LISTAS.forEach(([k]) => limpio[k] = limpio[k].filter(x => x.t?.trim())); ["pagos", "entregas"].forEach(k => limpio[k] = limpio[k].filter(x => x.trim())); limpio.categorias = limpio.categorias.filter(c => c.n.trim()); limpio.hilos = limpio.hilos.filter(h => h.n.trim()); limpio.gemas = limpio.gemas.filter(g => g.n.trim()); const sinP = limpio.formas.reduce((n, f) => n + limpio.gemas.filter(g => g.en?.[f.id]?.s && typeof g.en[f.id].p !== "number").length, 0);
+  try { await conTiempo(setDoc(doc(db, "config", "tienda"), limpio)); cfg = limpio; sucio = false; $("#barra").hidden = true; pintar(); sinP ? aviso(`Guardado, pero hay ${sinP} piedras marcadas sin precio: no se ofrecen hasta que lo pongas.`, true) : aviso("Cambios guardados: ya se ven en la tienda"); } catch (x) { falla(x); }
   b.disabled = false;
 };
 </script>

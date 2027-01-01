@@ -67,7 +67,9 @@ export const GRUPOS = [
   ["Piedras y cuidados", [
     ["piAntes", "Piedras: texto chico", "Tesoros del bosque"],
     ["piTitulo", "Piedras: título", "Significado de las piedras"],
-    ["piTexto", "Piedras: párrafo", "Cada piedra tiene su propio valor, por eso el precio de una pieza puede cambiar según la que elijas.", "largo"],
+    ["piTexto", "Piedras: párrafo", "Tocá un cristal para conocer su significado. Cada piedra tiene su propio valor, por eso el precio de una pieza puede cambiar según la que elijas.", "largo"],
+    ["piBoton", "Piedras: botón de WhatsApp", "Quiero algo con esta piedra"],
+    ["piAviso", "Piedras: aviso", "Son significados tradicionales y simbólicos, no reemplazan la consulta médica o psicológica. Cada piedra es única: su color y sus vetas pueden variar.", "largo"],
     ["pdAviso", "Aviso en los productos con piedra a elección", "El precio cambia según la piedra que elijas, porque no todas tienen el mismo valor."],
     ["cuAntes", "Cuidados: texto chico", "Mimos para tus piezas"],
     ["cuTitulo", "Cuidados: título", "Cuidados del macramé"]
@@ -83,7 +85,6 @@ export const GRUPOS = [
 export const LISTAS = [
   ["beneficios", "Franja debajo de la portada", [["t", "Texto"]], "Portada"],
   ["tarjetas", "Recuadros al lado de la historia", [["t", "Título"], ["d", "Texto", "largo"]], "Historia"],
-  ["piedras", "Piedras", [["t", "Nombre"], ["d", "Significado"], ["c", "Color", "color"]], "Piedras y cuidados"],
   ["cuidados", "Consejos de cuidado", [["t", "Consejo", "largo"]], "Piedras y cuidados"],
   ["preguntas", "Preguntas frecuentes", [["t", "Pregunta"], ["d", "Respuesta", "largo"]], "Preguntas y pie de página"]
 ];
@@ -134,16 +135,38 @@ export const INICIAL = {
     { id: "gris-oscuro", n: "Gris oscuro", c: "#454441", f: "hilo-gris-oscuro.jpg" },
     { id: "negro", n: "Negro", c: "#1E1E20", f: "hilo-negro.jpg" }
   ],
-  // Piedras a elección: nombre, color, significado y precio (sin precio no se ofrece en la tienda)
+  // Listas de piedras: cada collar usa una. Cada piedra guarda su precio y si hay stock en cada lista
+  formas: [{ id: "entera", n: "Piedra entera" }, { id: "escalla", n: "Escallas" }],
+  gemasV: 2,
   gemas: [
-    { id: "onix-blanco", n: "Ónix blanco", c: "#EFEBE0", d: "Asociada a la serenidad y la claridad.", precio: null },
-    { id: "onix-cielo", n: "Ónix cielo", c: "#9CCBD6", d: "Evoca la calma y ayuda a expresar lo que sentís.", precio: null },
-    { id: "marmol-inca", n: "Mármol inca", c: "#B58A6A", d: "Símbolo de fortaleza y conexión con la tierra.", precio: null },
-    { id: "piedra-luna", n: "Piedra luna", c: "#D9DEE8", d: "Vinculada a la intuición y los nuevos comienzos.", precio: null },
-    { id: "onix-negro", n: "Ónix negro", c: "#1F1F22", d: "Un amuleto de protección.", precio: null },
-    { id: "cuarzo-rosa", n: "Cuarzo rosa", c: "#EFB3BC", d: "La piedra del amor, la ternura y el amor propio.", precio: null },
-    { id: "amatista", n: "Amatista", c: "#8457B0", d: "Asociada a la calma, la intuición y el descanso.", precio: null },
-    { id: "cuarzo-blanco", n: "Cuarzo blanco", c: "#F4F4F1", d: "Asociada a la claridad y la energía renovada.", precio: null }
+    { id: "turmalina-negra", n: "Turmalina negra", c: "#1B1B1A", c2: "#6B6A68", d: "De tonalidades negras y profundas, es una piedra tradicionalmente asociada con la protección energética y el enraizamiento. Se la vincula con la capacidad de alejar las energías negativas, fortalecer los límites personales y aportar estabilidad frente a situaciones difíciles.", en: {} },
+    { id: "cuarzo-rosa", n: "Cuarzo rosa", c: "#D592A0", c2: "#F0CBD0", d: "Con sus suaves tonalidades rosadas, es conocido como la piedra del amor. Se lo asocia con el amor incondicional, la armonía emocional y la autoestima. Tradicionalmente se elige para cultivar vínculos saludables, fortalecer el amor propio y conectar con la sensibilidad.", en: {} },
+    { id: "amatista", n: "Amatista", c: "#7A569A", c2: "#CFC2D8", d: "De tonalidades violetas, es una piedra vinculada con la espiritualidad, la intuición y la serenidad. Se la asocia con la calma mental, la claridad interior y la meditación. Muy elegida para acompañar procesos de introspección y conexión espiritual.", en: {} },
+    { id: "citrino", n: "Citrino", c: "#DFA428", c2: "#F6DB83", d: "De tonos amarillos y dorados, es conocido como la piedra de la abundancia. Se lo asocia con la prosperidad, la alegría y la confianza personal. Tradicionalmente se elige para estimular la creatividad, atraer nuevas oportunidades y acompañar proyectos.", en: {} },
+    { id: "cuarzo-verde", n: "Cuarzo verde", c: "#1C5B4B", c2: "#5E9C88", d: "De tonalidades verdes y naturales, es una piedra asociada con la renovación, la esperanza y el equilibrio emocional. Se lo vincula con la apertura a nuevas oportunidades, la tranquilidad y el crecimiento personal.", en: {} },
+    { id: "aguamarina", n: "Aguamarina", c: "#2C9A9B", c2: "#9CD0D0", d: "Con sus delicadas tonalidades celestes y azuladas, evoca la serenidad del océano. Se la asocia con la comunicación sincera, la claridad mental y la tranquilidad emocional. Tradicionalmente se elige para favorecer la expresión personal y conectar con la paz interior.", en: {} },
+    { id: "onix-cielo", n: "Ónix cielo", c: "#4677A8", c2: "#A9C6E2", d: "Con sus tonalidades celestes y vetas marrones, evoca la serenidad del cielo andino. Se la asocia con la calma mental y los estados meditativos profundos. Muy elegida para espacios de relajación, descanso y bijouterie espiritual.", en: {} },
+    { id: "aragonita", n: "Aragonita", c: "#C76A14", c2: "#F0BE8C", d: "De tonos naranjas y amarillos con vetas blancas, es una piedra solar y energizante. Tradicionalmente se la vincula con la creatividad, la seguridad personal y la vitalidad, y se la elige en momentos de cambio o de cansancio emocional.", en: {} },
+    { id: "trinita", n: "Trinita", c: "#86968A", c2: "#3E4745", d: "Verdosa, con puntitos negros, grises y blancos: tiene un aspecto rústico y fuerte. Se la asocia con el coraje, la voluntad y el propósito, y acompaña simbólicamente a quienes toman decisiones o inician proyectos.", en: {} },
+    { id: "estromatolito", n: "Estromatolito", c: "#2A1C15", c2: "#C08A55", d: "Formado por organismos ancestrales, es una de las huellas de vida más antiguas del planeta. Se lo vincula con la sabiduría antigua, los ciclos vitales y soltar lo viejo. Muy usado en meditaciones profundas.", en: {} },
+    { id: "creta", n: "Creta", c: "#DFC184", c2: "#8C6E3B", d: "Formada por sedimentos orgánicos fosilizados, su estética suave invita a la calma. Se la asocia con los procesos de cambio emocional y con recuperar el propio eje.", en: {} },
+    { id: "rosa-mangu", n: "Rosa mangú", c: "#CDA391", c2: "#EBD0C4", d: "Un rosa suave y contenedor. Muy usada en trabajos de amor propio y autoestima, y tradicionalmente vinculada con el chakra del corazón. Perfecta para bijouterie con intención.", en: {} },
+    { id: "verde-guatemala", n: "Verde Guatemala", c: "#2F5A4E", c2: "#6E9488", d: "Un verde intenso y natural. Se lo asocia con la limpieza de la energía mental, el orden interior y el pensamiento claro. Ideal para acompañar espacios de trabajo y de estudio.", en: {} },
+    { id: "onix-gris", n: "Ónix gris", c: "#555865", c2: "#B4B2B8", d: "Similar al ónix cielo pero completamente en grises, es una piedra de centro y estructura. Se la vincula con mantener la calma en medio del caos y con la estabilidad emocional a la hora de decidir.", en: {} },
+    { id: "rojo-tolar", n: "Rojo Tolar", c: "#8F2E18", c2: "#C98273", d: "Rojiza y amarronada, vibrante y terrenal. Se la asocia con el chakra raíz, la pasión por la vida y el impulso a la acción. Muy elegida para momentos de estancamiento.", en: {} },
+    { id: "verde-alpe", n: "Verde Alpe", c: "#26231F", c2: "#7F8A76", d: "Predominantemente negra, con tonos verdes suaves y característicos. Se la vincula con la calma del corazón y el alivio emocional. Muy usada para acompañar procesos personales y armonizar ambientes.", en: {} },
+    { id: "marron-mendoza", n: "Marrón Mendoza", c: "#B87F1E", c2: "#E0BB6C", d: "Su nombre no es geológico: también se la conoce como ónix marrón. Se la asocia con el anclaje profundo a la tierra, la seguridad, el orden interno y la protección energética.", en: {} },
+    { id: "bardiglio", n: "Bardiglio", c: "#666B75", c2: "#C3C7CB", d: "Mármol gris veteado. Se lo vincula con la firmeza interior y la contención: acompaña simbólicamente a quienes buscan fortalecer sus límites y su confianza.", en: {} },
+    { id: "negro-andino", n: "Negro andino", c: "#10131A", c2: "#3A3D44", d: "Carbonato de calcio negro, sin vetas y de brillo suave. Es una de las piedras más elegidas para la protección: se la asocia con la fuerza, la limpieza energética y con cortar las energías densas.", en: {} },
+    { id: "marmol-onix", n: "Mármol ónix", c: "#867F38", c2: "#C9C795", d: "De vetas translúcidas en verdes, blancos y marrones, une lo estético y lo espiritual. Se lo vincula con la claridad emocional, suavizar tensiones y liberar bloqueos. Se extrae en La Toma.", en: {} },
+    { id: "onix-blanco", n: "Ónix blanco", c: "#E6E1D8", c2: "#FFFFFF", d: "Piedra de pureza y claridad. Se la asocia con liberar tensiones y traer luz a situaciones confusas. Ideal para meditación, decoración armónica y bijouterie de protección sutil.", en: {} },
+    { id: "marmol-inca", n: "Mármol inca", c: "#EDCF9D", c2: "#D29A62", d: "De tonos neutros y vetas rosadas elegantes. Representa la sabiduría ancestral y el equilibrio, y se lo vincula con el poder interior calmo y la alineación espiritual.", en: {} },
+    { id: "cuarzo-cristal", n: "Cuarzo cristal", c: "#DDE7E4", c2: "#FFFFFF", d: "Armonía, claridad y energía renovada.", en: {} },
+    { id: "ojo-de-tigre", n: "Ojo de tigre", c: "#B8772A", c2: "#5A3512", d: "Protección, confianza y fuerza interior.", en: {} },
+    { id: "labradorita", n: "Labradorita", c: "#4F8E9B", c2: "#C9B46A", d: "Magia, transformación y creatividad.", en: {} },
+    { id: "piedra-luna", n: "Piedra luna", c: "#D9DEE8", c2: "#FFFFFF", d: "Vinculada a la intuición y los nuevos comienzos.", en: {} },
+    { id: "onix-negro", n: "Ónix negro", c: "#1F1F22", c2: "#55555C", d: "Un amuleto de protección.", en: {} },
+    { id: "cuarzo-blanco", n: "Cuarzo blanco", c: "#F1F1EC", c2: "#D8DAD4", d: "Asociada a la claridad y la energía renovada.", en: {} }
   ],
   beneficios: [{ t: "Hecho a mano en San Juan" }, { t: "Elegí tu color de hilo" }, { t: "Mínimo {minimo} por pedido" }, { t: "Envíos a todo el país" }],
   tarjetas: [
@@ -151,12 +174,6 @@ export const INICIAL = {
     { t: "Personalizá el tuyo", d: "Elegí el color de hilo y consultanos por WhatsApp para cambiar el color de las perlas." },
     { t: "Más vendidos", d: "Los favoritos de nuestras clientas, siempre listos para tejer en tus tonos." },
     { t: "Nuevos ingresos", d: "Creaciones de temporada inspiradas en el bosque, flores y cristales." }
-  ],
-  piedras: [
-    { t: "Cuarzo cristal", d: "Armonía, claridad y energía renovada.", c: "#DDE7E4" },
-    { t: "Amatista", d: "Calma, intuición y descanso sereno.", c: "#8B62B8" },
-    { t: "Ojo de tigre", d: "Protección, confianza y fuerza interior.", c: "#B8772A" },
-    { t: "Labradorita", d: "Magia, transformación y creatividad.", c: "#4F8E9B" }
   ],
   cuidados: [
     { t: "Evitá mojarlos en la pileta, el mar o la ducha prolongada para cuidar los hilos y las perlas." },
@@ -179,6 +196,14 @@ export function completar(guardado) {
   const c = { ...structuredClone(INICIAL), ...structuredClone(g) };
   c.textos = { ...INICIAL.textos, ...(g.textos || {}) };
   c.banners = { ...INICIAL.banners, ...(g.banners || {}) };
+  // Datos guardados antes de las listas: se completan con la guía de piedras sin perder fotos, precios ni piedras propias
+  if (g.gemas && !(g.gemasV >= 2)) {
+    const pasar = o => (typeof o?.precio === "number" ? { entera: { p: o.precio, s: !o.agotado } } : {});
+    c.gemas = structuredClone(INICIAL.gemas).map(x => { const o = g.gemas.find(y => y.id === x.id); return { ...x, ...(o?.f ? { f: o.f } : {}), en: pasar(o) }; });
+    g.gemas.filter(o => !c.gemas.some(x => x.id === o.id)).forEach(o => c.gemas.push({ id: o.id, n: o.n, c: o.c, d: o.d || "", ...(o.f ? { f: o.f } : {}), en: pasar(o) }));
+    if (c.textos.piTexto === "Cada piedra tiene su propio valor, por eso el precio de una pieza puede cambiar según la que elijas.") c.textos.piTexto = INICIAL.textos.piTexto;
+    c.gemasV = 2;
+  }
   return c;
 }
 
@@ -191,9 +216,15 @@ export function coloresDe(cfg, p) {
   return r;
 }
 
-// Piedras que se pueden elegir en un producto (solo las que tienen precio cargado)
-export const llevaPiedra = p => !!(p.todasPiedras || p.piedras?.length);
-export const piedrasDe = (cfg, p) => cfg.gemas.filter(g => g.n && typeof g.precio === "number" && (p.todasPiedras || p.piedras?.includes(g.id))).map(g => ({ ...g, foto: p.fotosPiedra?.[g.id] }));
+// Piedras que se pueden elegir en un producto: las de su lista que tienen stock y precio
+export const llevaPiedra = p => !!(p.forma || p.todasPiedras || p.piedras?.length);
+export const formaDe = (cfg, p) => cfg.formas.find(f => f.id === (p.forma || "entera")) || cfg.formas[0];
+export const hayEn = (g, f) => !!(g.en?.[f]?.s && typeof g.en[f].p === "number");
+export function piedrasDe(cfg, p) {
+  if (!llevaPiedra(p)) return [];
+  const f = formaDe(cfg, p)?.id, solo = p.todasPiedras ? [] : p.piedras || [];
+  return cfg.gemas.filter(g => g.n && hayEn(g, f) && (!solo.length || solo.includes(g.id))).map(g => ({ ...g, precio: g.en[f].p, foto: p.fotosPiedra?.[g.id] }));
+}
 
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 export const precio = n => "$" + Number(n || 0).toLocaleString("es-AR");
