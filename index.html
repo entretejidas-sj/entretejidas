@@ -64,7 +64,7 @@ a{color:inherit}
 .logo img{width:48px;height:48px;border-radius:50%}
 .logo .marca{font-size:1.75rem;color:var(--mostaza);display:block}
 .logo small{font-size:.78rem;display:block;opacity:.85;line-height:1.3}
-.nav{display:flex;gap:26px;font-weight:500;font-size:.95rem}
+.nav{display:flex;gap:clamp(14px,1.9vw,26px);font-weight:500;font-size:.95rem}
 .nav a{text-decoration:none;padding:8px 0;background:linear-gradient(var(--mostaza),var(--mostaza)) 0 100%/0 2px no-repeat;transition:background-size .3s}
 .nav a:hover{background-size:100% 2px}
 .acc{display:flex;gap:6px}
@@ -136,6 +136,7 @@ a{color:inherit}
 .pieza h3 button{font:inherit;text-align:left}
 .pieza h3 button::after{content:"";position:absolute;inset:0;z-index:1}
 .valor{font-weight:700;font-size:1.05rem;margin-top:4px;color:var(--verde)}
+.desde{font-weight:500;font-size:.8em}
 .valor s{font-weight:500;color:var(--suave);margin-left:8px;font-size:.92em}
 .cinta{position:absolute;left:12px;top:12px;z-index:1;background:var(--mostaza);color:var(--verde);font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:99px}
 .cinta.no{background:var(--verde);color:var(--crema)}
@@ -145,6 +146,41 @@ a{color:inherit}
 .vacio p{margin-bottom:20px;font-size:1.08rem}
 .hueso .foto{animation:latido 1.4s ease-in-out infinite alternate}
 @keyframes latido{to{opacity:.5}}
+
+/* Hilos */
+.hil{padding-bottom:clamp(70px,9vw,120px)}
+.hilg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,76px);align-items:center}
+.hilf{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;background:#1d2a1a;box-shadow:0 24px 50px rgba(0,33,16,.22)}
+.hilf img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.hilf figcaption,.rot{position:absolute;left:16px;bottom:16px;background:var(--papel);color:var(--verde);font-weight:700;padding:7px 16px;border-radius:99px;font-size:.95rem}
+.hil .txt{margin-top:16px;font-size:1.06rem;max-width:52ch}
+.muestras{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.mue{position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,33,16,.2);background:#ddd;transition:transform .15s}
+.mue img{width:100%;height:100%;object-fit:cover}
+.mue img.z{scale:3.2}
+.mue:hover{transform:scale(1.1)}
+.mue::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,33,16,.25)}
+.mue[aria-pressed=true]{outline:3px solid var(--verde);outline-offset:3px}
+.mue.no{opacity:.45;cursor:not-allowed}
+.mue.no::after{background:linear-gradient(45deg,transparent 46%,#fff 46% 48%,var(--verde) 48% 52%,#fff 52% 54%,transparent 54%)}
+.aviso{display:block;color:var(--suave);margin-top:14px;font-size:.86rem}
+.falta{color:#9B2C1F;font-weight:700;margin-top:10px}
+.otro{padding:9px 16px;border-radius:99px;border:1.5px solid var(--linea);font-size:.94rem;min-height:46px}
+.otro[aria-pressed=true]{background:var(--verde);color:var(--papel);border-color:var(--verde)}
+@media(max-width:860px){.hilg{grid-template-columns:1fr}.hilf{aspect-ratio:5/4}}
+
+/* Piedras a elección */
+.piel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.pie1{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:14px;border:1.5px solid var(--linea);min-height:58px;line-height:1.25;font-size:.92rem}
+.pie1 b{display:block;font-size:.92rem}
+.pie1 small{color:var(--suave)}
+.pie1:hover{border-color:var(--verde)}
+.pie1[aria-pressed=true]{border-color:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde);background:#F3EEDF}
+.pie1:disabled{opacity:.5;cursor:not-allowed}
+.mira{display:none}
+@media(max-width:760px){.mira:not([hidden]){display:block;width:100%;height:150px;object-fit:cover;object-position:50% 42%;border-radius:14px}.info .mue{width:42px;height:42px}}
+.cab1{width:36px;height:36px;border-radius:50%;flex:none;overflow:hidden;box-shadow:inset -3px -4px 7px rgba(0,20,10,.28),inset 3px 4px 6px rgba(255,255,255,.55),0 0 0 1px rgba(0,33,16,.18);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 30%),var(--c)}
+.cab1 img{width:100%;height:100%;object-fit:cover}
 
 /* Ofertas */
 .ofer{position:relative;overflow:hidden}
@@ -240,7 +276,8 @@ dialog[open]{animation:entra .3s ease-out}
 .det .cerrar{position:sticky;float:right;top:12px;margin:12px 12px -58px 0;z-index:3;box-shadow:0 4px 14px rgba(0,33,16,.2)}
 .detg{display:grid;grid-template-columns:1fr 1fr}
 .galeria{background:#E9E3D3}
-.galeria>img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.visor{position:relative}
+.visor img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .minis{display:flex;gap:8px;padding:10px;overflow-x:auto}
 .minis button{flex:0 0 62px;height:62px;border-radius:10px;overflow:hidden;border:3px solid transparent}
 .minis button[aria-current=true]{border-color:var(--mostaza)}
@@ -264,7 +301,7 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:.94
 .compra{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 .compra .boton{flex:1 1 190px}
 .info .perlas{display:inline-block;margin-top:18px;font-weight:600}
-@media(max-width:760px){.detg{grid-template-columns:1fr}.galeria>img{aspect-ratio:1}}
+@media(max-width:760px){.detg{grid-template-columns:1fr}.visor img{aspect-ratio:1}}
 .cajon{margin:0 0 0 auto;width:min(460px,100vw);height:100dvh}
 .cajon[open]{animation:cajon .35s ease-out}
 @keyframes cajon{from{transform:translateX(100%)}}
@@ -325,7 +362,7 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:.94
     <span><span class="marca">Entretejidas</span><small data-t="lema"></small></span>
   </button>
   <nav class="nav" id="nav" aria-label="Principal">
-    <a href="#catalogo" data-t="menuCatalogo"></a><a href="#ofertas" data-t="menuOfertas"></a><a href="#historia" data-t="menuHistoria"></a>
+    <a href="#catalogo" data-t="menuCatalogo"></a><a href="#hilos" data-t="menuHilos"></a><a href="#ofertas" data-t="menuOfertas"></a><a href="#historia" data-t="menuHistoria"></a>
     <a href="#piedras" data-t="menuPiedras"></a><a href="#cuidados" data-t="menuCuidados"></a><a href="#preguntas" data-t="menuPreguntas"></a>
   </nav>
   <div class="acc">
@@ -356,6 +393,13 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:.94
   <div class="ancho"><div class="grilla" id="grilla" aria-live="polite"></div></div>
 </section>
 
+<section class="hil" id="hilos"><div class="ancho hilg">
+  <figure class="hilf ver"><img id="hiloFoto" alt=""><figcaption id="hiloNom" aria-live="polite"></figcaption></figure>
+  <div class="ver"><p class="antes" data-t="hlAntes"></p><h2 data-t="hlTitulo"></h2><p class="txt" data-t="hlTexto"></p>
+    <div class="muestras" id="muestras" role="group" aria-label="Colores de hilo"></div>
+    <div class="fila"><a class="boton verde" id="hiloWa" target="_blank" rel="noopener" data-t="hlBoton"></a></div><small class="aviso" data-t="hlAviso"></small></div>
+</div></section>
+
 <section class="ofer oscuro" id="ofertas">
   <svg class="onda arriba" aria-hidden="true"><use href="#onda"/></svg>
   <div class="agua"><img id="agua" alt="" loading="lazy">
@@ -377,7 +421,7 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:.94
 
 <section class="pied oscuro" id="piedras">
   <svg class="onda arriba" aria-hidden="true"><use href="#onda"/></svg>
-  <div class="ancho"><div class="ver"><p class="antes" data-t="piAntes"></p><h2 data-t="piTitulo"></h2></div><div class="gemas" id="gemas"></div></div>
+  <div class="ancho"><div class="ver"><p class="antes" data-t="piAntes"></p><h2 data-t="piTitulo"></h2><p data-t="piTexto" style="max-width:54ch;margin-top:14px"></p></div><div class="gemas" id="gemas"></div></div>
   <svg class="onda abajo" aria-hidden="true"><use href="#onda"/></svg>
 </section>
 
@@ -401,7 +445,7 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:.94
 <dialog class="cajon" id="cajon" aria-label="Carrito"></dialog>
 
 <script type="module">
-import { db, INICIAL, completar, esc, precio, leer, guardar, cargarFotos, urlFoto } from "./comun.js";
+import { db, INICIAL, completar, coloresDe, llevaPiedra, piedrasDe, esc, precio, leer, guardar, cargarFotos, urlFoto } from "./comun.js?v=3";
 import { doc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -416,8 +460,13 @@ const T = s => String(s ?? "").replaceAll("{minimo}", precio(cfg.minimo));
 const wa = m => `https://wa.me/${String(cfg.wa).replace(/\D/g, "")}?text=${encodeURIComponent(m)}`;
 const buscar = id => (prods || []).find(p => p.id === id);
 const enOferta = p => p.oferta || p.antes > p.precio;
-const valor = p => `<p class="valor">${precio(p.precio)}${p.antes > p.precio ? `<s>${precio(p.antes)}</s>` : ""}</p>`;
-const cinta = p => p.agotado ? `<span class="cinta no">Agotado</span>` : p.antes > p.precio ? `<span class="cinta">${Math.round((1 - p.precio / p.antes) * 100)}% off</span>` : p.oferta ? `<span class="cinta">Oferta</span>` : "";
+// Precio = macramé + piedra. Sin piedra elegida se muestra "Desde" con la más económica disponible
+const masBarata = p => { const L = piedrasDe(cfg, p), d = L.filter(g => !g.agotado); return Math.min(...(d.length ? d : L).map(g => g.precio)); };
+const extra = (p, id) => { if (!llevaPiedra(p)) return 0; if (id) return piedrasDe(cfg, p).find(g => g.id === id)?.precio ?? 0; const m = masBarata(p); return isFinite(m) ? m : 0; };
+const costo = (p, id) => p.precio + extra(p, id);
+const numeros = (p, id) => { const x = extra(p, id), L = llevaPiedra(p) && !id ? piedrasDe(cfg, p) : [], varia = new Set(L.map(g => g.precio)).size > 1; return `${varia ? `<small class="desde">Desde</small> ` : ""}${precio(p.precio + x)}${p.antes > p.precio ? `<s>${precio(p.antes + x)}</s>` : ""}`; };
+const valor = p => `<p class="valor">${numeros(p)}</p>`;
+const cinta = p => p.agotado ? `<span class="cinta no">Agotado</span>` : p.antes > p.precio ? `<span class="cinta">${Math.round((1 - costo(p) / (p.antes + extra(p))) * 100)}% off</span>` : p.oferta ? `<span class="cinta">Oferta</span>` : "";
 
 /* ---------- Textos e imágenes ---------- */
 async function banner(el, ref, attr = "src") { try { const u = await urlFoto(ref, true); if (u && el.getAttribute(attr) !== u) el.setAttribute(attr, u); } catch {} }
@@ -511,37 +560,65 @@ const soltar = e => {
 aro.addEventListener("pointerup", soltar); aro.addEventListener("pointercancel", soltar);
 aro.addEventListener("click", e => { if (ofs.length === 1 && e.target.closest(".carta")) abrir(ofs[0].id); });
 
+/* ---------- Hilos ---------- */
+const muestra = (c, attr, on) => c.id ? `<button type="button" class="mue ${c.agotado ? "no" : ""}" ${attr} aria-pressed="${!!on}" ${c.agotado ? "disabled" : ""} title="${esc(c.n)}${c.agotado ? " (sin stock)" : ""}" aria-label="${esc(c.n)}${c.agotado ? ", sin stock" : ""}" style="background:${/^#[0-9a-f]{6}$/i.test(c.c) ? c.c : "#ddd"}">${c.f ? `<img alt="" ${c.auto ? `class="z"` : ""} data-foto="${esc(c.f)}">` : ""}</button>` : `<button type="button" class="otro" ${attr} aria-pressed="${!!on}">${esc(c.n)}</button>`;
+let hiloSel = "";
+function pintarHilos() {
+  const L = cfg.hilos.filter(h => h.n); $("#hilos").hidden = !L.length; if (!L.length) return;
+  if (!L.some(h => h.id === hiloSel && !h.agotado)) hiloSel = (L.find(h => h.id === "violeta" && !h.agotado) || L.find(h => !h.agotado) || L[0]).id;
+  $("#muestras").innerHTML = L.map(h => muestra(h, `data-carta="${esc(h.id)}"`, h.id === hiloSel)).join(""); cargarFotos($("#muestras")); verHilo(hiloSel);
+}
+function verHilo(id) {
+  const h = cfg.hilos.find(x => x.id === id); if (!h) return; hiloSel = id;
+  $$("[data-carta]").forEach(b => b.setAttribute("aria-pressed", b.dataset.carta === id)); $("#hiloNom").textContent = h.n;
+  $("#hiloWa").href = wa(`Hola Entretejidas! Quiero una pieza con hilo ${h.n}`); const im = $("#hiloFoto"); im.alt = `Hilo color ${h.n}`; im.parentElement.style.background = h.f ? "" : h.c;
+  urlFoto(h.f, true).then(u => { if (hiloSel === id) { im.hidden = !u; if (u) im.src = u; } }).catch(() => {});
+}
+
 /* ---------- Detalle ---------- */
 const det = $("#det"), cajon = $("#cajon");
 function abrir(id) {
   const p = buscar(id); if (!p) return;
   if (cajon.open) cajon.close();
-  const f = p.fotos || [], col = p.colores || [];
+  const f = p.fotos || [], col = coloresDe(cfg, p), gem = piedrasDe(cfg, p), lleva = llevaPiedra(p), hayGem = gem.some(g => !g.agotado), cerrado = p.agotado || (lleva && !hayGem); let uno = col.length === 1 && !col[0].agotado ? 0 : -1;
   det.innerHTML = `<button class="cerrar" data-cerrar aria-label="Cerrar">${ico("x")}</button><div class="detg">
-    <div class="galeria"><img id="gr" alt="${esc(p.nombre)}">${f.length > 1 ? `<div class="minis">${f.map((x, i) => `<button data-mini="${i}" aria-label="Foto ${i + 1}" aria-current="${!i}"><img alt="" data-foto="${esc(x)}"></button>`).join("")}</div>` : ""}</div>
-    <div class="info"><h2>${esc(p.nombre)}</h2>${valor(p)}${p.desc ? `<p class="d">${esc(p.desc)}</p>` : ""}
-      ${col.length ? `<fieldset><legend>Color de hilo</legend><div class="hilos">${col.map((c, i) => `<label><input type="radio" name="hilo" value="${esc(c)}" ${i ? "" : "checked"}><span>${esc(c)}</span></label>`).join("")}</div></fieldset>` : ""}
-      <div class="compra">${p.agotado ? `<button class="boton verde" disabled>Agotado por ahora</button>` : `<div class="cant"><button data-paso="-1" aria-label="Quitar uno">−</button><output id="cuantos">1</output><button data-paso="1" aria-label="Sumar uno">+</button></div><button class="boton oro" data-sumar="${esc(p.id)}">Agregar al carrito</button>`}</div>
+    <div class="galeria"><div class="visor"><img id="gr" alt="${esc(p.nombre)}"><span class="rot" id="rot" hidden></span></div>${f.length > 1 || col.length || gem.length ? `<div class="minis">${f.map((x, i) => `<button data-mini="${i}" aria-label="Foto ${i + 1}" aria-current="${!i}"><img alt="" data-foto="${esc(x)}"></button>`).join("")}</div>` : ""}</div>
+    <div class="info"><h2>${esc(p.nombre)}</h2><p class="valor" id="elPrecio" aria-live="polite">${numeros(p)}</p>${p.desc ? `<p class="d">${esc(p.desc)}</p>` : ""}
+      ${lleva && gem.length ? `<fieldset><legend>Piedra: <span id="laPiedra" style="font-weight:400">elegí la tuya</span></legend><small class="aviso" style="margin-top:0">${esc(T(cfg.textos.pdAviso))}</small><div class="piel">${gem.map((g, i) => `<button type="button" class="pie1" data-gema="${i}" aria-pressed="false" ${g.agotado ? "disabled" : ""}><span class="cab1" style="--c:${/^#[0-9a-f]{6}$/i.test(g.c) ? g.c : "#9bb"}">${g.f ? `<img alt="" data-foto="${esc(g.f)}">` : ""}</span><span><b>${esc(g.n)}</b><small>${g.agotado ? "Sin stock" : precio(p.precio + g.precio)}</small></span></button>`).join("")}</div><small class="aviso" id="sentido" aria-live="polite" hidden></small><p class="falta" id="faltaP" role="alert" hidden>Elegí una piedra para agregarlo.</p></fieldset>` : ""}
+      ${col.length ? `<fieldset><legend>Color de hilo: <span id="elColor" style="font-weight:400">${uno === 0 ? esc(col[0].n) : "elegí el tuyo"}</span></legend><img class="mira" id="mira" alt="" hidden><div class="muestras" style="margin-top:12px">${col.map((c, i) => muestra(c, `data-hilo="${i}"`, i === uno)).join("")}</div><p class="falta" id="falta" role="alert" hidden>Elegí un color de hilo para agregarlo.</p>${col.some(c => c.f) ? `<small class="aviso">${esc(T(cfg.textos.hlAviso))}</small>` : ""}</fieldset>` : ""}
+      <div class="compra">${cerrado ? `<button class="boton verde" disabled>Agotado por ahora</button>` : `<div class="cant"><button data-paso="-1" aria-label="Quitar uno">−</button><output id="cuantos">1</output><button data-paso="1" aria-label="Sumar uno">+</button></div><button class="boton oro" data-sumar="${esc(p.id)}">Agregar al carrito</button>`}</div>
       <a class="perlas" target="_blank" rel="noopener" href="${esc(wa(`Hola! Me interesa ${p.nombre} y quiero consultar para cambiar el color de las perlas.`))}">Consultar por otro color de perlas</a>
     </div></div>`;
   const grande = i => { const g = $("#gr"); if (!f[i]) return; urlFoto(f[i]).then(u => { if (g.dataset.i == i && !g.dataset.l) g.src = u; }); g.dataset.i = i; delete g.dataset.l; urlFoto(f[i], true).then(u => { if (g.dataset.i == i) { g.dataset.l = 1; g.src = u; } }).catch(() => {}); };
-  det.grande = grande; grande(0);
+  det.grande = i => { $("#rot").hidden = true; grande(i); }; grande(0); det.color = uno === 0 ? col[0].n : ""; det.pide = col.length > 0; det.piedra = ""; det.pidePiedra = lleva;
+  det.gema = i => {
+    const c = gem[i], r = c.foto || c.f, g = $("#gr"); det.piedra = c.id; $("#laPiedra").textContent = c.n; $("#faltaP").hidden = true; $("#elPrecio").innerHTML = numeros(p, c.id);
+    $("#sentido").textContent = c.d || ""; $("#sentido").hidden = !c.d; det.querySelectorAll("[data-gema]").forEach(x => x.setAttribute("aria-pressed", x.dataset.gema == i));
+    if (!r) return; const k = "g" + i; g.dataset.i = k; det.querySelectorAll("[data-mini]").forEach(x => x.setAttribute("aria-current", false));
+    urlFoto(r, true).then(u => { if (g.dataset.i === k && u) { g.src = u; g.alt = `${p.nombre}, ${c.n}`; $("#rot").textContent = c.n; $("#rot").hidden = false; } }).catch(() => {});
+  };
+  det.hilo = i => {
+    const c = col[i], r = c.foto || c.f, g = $("#gr"); det.color = c.n; $("#elColor").textContent = c.n; $("#falta").hidden = true;
+    det.querySelectorAll("[data-hilo]").forEach(x => x.setAttribute("aria-pressed", x.dataset.hilo == i)); det.querySelectorAll("[data-mini]").forEach(x => x.setAttribute("aria-current", false));
+    const mi = $("#mira"); if (!r) { mi.hidden = true; return; } const k = "h" + i; g.dataset.i = k; urlFoto(r, true).then(u => { if (g.dataset.i === k && u) { g.src = u; g.alt = `${p.nombre}, hilo ${c.n}`; $("#rot").textContent = c.foto ? c.n : `Hilo ${c.n}`; $("#rot").hidden = false; mi.src = u; mi.alt = `Hilo ${c.n}`; mi.hidden = false; } }).catch(() => {});
+  };
   if (!det.open) det.showModal(); det.scrollTop = 0; cargarFotos(det);
 }
 
 /* ---------- Carrito y favoritos ---------- */
-const lineas = () => carrito.map((c, i) => ({ ...c, i, p: buscar(c.id) })).filter(l => l.p && !l.p.agotado);
-const total = () => lineas().reduce((s, l) => s + l.p.precio * l.q, 0);
+const lineas = () => carrito.map((c, i) => { const p = buscar(c.id); return { ...c, i, p, g: p && c.piedra ? piedrasDe(cfg, p).find(g => g.id === c.piedra && !g.agotado) : null }; }).filter(l => l.p && !l.p.agotado && (llevaPiedra(l.p) ? l.g : !l.piedra)).map(l => ({ ...l, $: costo(l.p, l.piedra) }));
+const total = () => lineas().reduce((s, l) => s + l.$ * l.q, 0);
 function contadores() {
   const n = prods ? lineas().reduce((s, l) => s + l.q, 0) : 0, f = prods ? favs.filter(buscar).length : 0;
   $("#nCar").textContent = n; $("#nCar").hidden = !n; $("#nFav").textContent = f; $("#nFav").hidden = !f;
 }
 const cabCajon = t => `<header><h2>${t}</h2><button class="cerrar" data-cerrar aria-label="Cerrar">${ico("x")}</button></header>`;
 let elegido = {};
+const conPiedra = n => /^piedra/i.test(n) ? n : "Piedra: " + n;
 function pintarCarrito() {
   const L = lineas(), t = total(), falta = cfg.minimo - t;
   cajon.dataset.vista = "carrito"; cajon.setAttribute("aria-label", "Carrito");
-  cajon.innerHTML = `<div>${cabCajon("Tu carrito")}${L.length ? L.map(l => `<div class="ren"><img alt="" ${l.p.fotos?.[0] ? `data-foto="${esc(l.p.fotos[0])}"` : ""}><div class="der"><h3>${esc(l.p.nombre)}</h3><small>${l.color ? "Hilo: " + esc(l.color) + " · " : ""}${precio(l.p.precio * l.q)}</small>
+  cajon.innerHTML = `<div>${cabCajon("Tu carrito")}${L.length ? L.map(l => `<div class="ren"><img alt="" ${l.p.fotos?.[0] ? `data-foto="${esc(l.p.fotos[0])}"` : ""}><div class="der"><h3>${esc(l.p.nombre)}</h3><small>${l.color ? "Hilo: " + esc(l.color) + " · " : ""}${l.g ? esc(conPiedra(l.g.n)) + " · " : ""}${precio(l.$ * l.q)}</small>
     <div class="ab"><div class="cant"><button data-q="${l.i},-1" aria-label="Quitar uno">−</button><output>${l.q}</output><button data-q="${l.i},1" aria-label="Sumar uno">+</button></div><button class="quitar" data-sacar="${l.i}">Quitar</button></div></div></div>`).join("") + `
     <div class="total">${falta > 0 ? `<b>Te faltan ${precio(falta)} para el mínimo de ${precio(cfg.minimo)}</b>` : `<b>Llegaste al mínimo de compra</b>`}<div class="meta"><i style="width:${cfg.minimo ? lim(t / cfg.minimo * 100, 0, 100) : 100}%"></i></div>
     <label class="campo">Forma de pago<select id="pago">${cfg.pagos.map(x => `<option ${x === elegido.pago ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>
@@ -575,18 +652,23 @@ document.addEventListener("click", e => {
   else if (d.ver) abrir(d.ver);
   else if ("cat" in d) { cat = d.cat; pintarCatalogo(); $(`[data-cat="${CSS.escape(cat)}"]`)?.focus({ preventScroll: true }); empujar(3); }
   else if (d.fav) { favs = favs.includes(d.fav) ? favs.filter(x => x !== d.fav) : [...favs, d.fav]; guardar("ent_favs", favs); $$(".fav").forEach(x => x.setAttribute("aria-pressed", favs.includes(x.dataset.fav))); contadores(); if (cajon.open) pintarFavs(); }
+  else if (d.carta) verHilo(d.carta);
+  else if (d.hilo) det.hilo(+d.hilo);
+  else if (d.gema) det.gema(+d.gema);
   else if (d.giro) { meta = Math.round(meta) + +d.giro; animarRueda(); }
   else if (d.mini) { det.grande(+d.mini); det.querySelectorAll("[data-mini]").forEach(x => x.setAttribute("aria-current", x === b)); }
   else if (d.paso) { const o = $("#cuantos"); o.textContent = lim(+o.textContent + +d.paso, 1, 99); }
   else if (d.sumar) {
-    const color = det.querySelector("[name=hilo]:checked")?.value || "", q = +$("#cuantos").textContent, ya = carrito.find(c => c.id === d.sumar && c.color === color);
-    if (ya) ya.q = Math.min(99, ya.q + q); else carrito.push({ id: d.sumar, color, q });
+    if (det.pide && !det.color) { const f = $("#falta"); f.hidden = false; f.scrollIntoView({ block: "center", behavior: quieto ? "auto" : "smooth" }); return; }
+    if (det.pidePiedra && !det.piedra) { const f = $("#faltaP"); f.hidden = false; f.scrollIntoView({ block: "center", behavior: quieto ? "auto" : "smooth" }); return; }
+    const piedra = det.piedra, color = det.color, q = +$("#cuantos").textContent, ya = carrito.find(c => c.id === d.sumar && c.color === color && (c.piedra || "") === piedra);
+    if (ya) ya.q = Math.min(99, ya.q + q); else carrito.push({ id: d.sumar, color, piedra, q });
     polvo(b); guardarCarrito(); setTimeout(() => { det.close(); pintarCarrito(); if (!cajon.open) cajon.showModal(); }, quieto ? 0 : 750);
   }
   else if (d.q) { const [i, v] = d.q.split(",").map(Number); carrito[i].q = Math.min(99, carrito[i].q + v); if (carrito[i].q < 1) carrito.splice(i, 1); guardarCarrito(); }
   else if (d.sacar) { carrito.splice(+d.sacar, 1); guardarCarrito(); }
   else if (b.id === "pedir") {
-    const m = `Hola Entretejidas! Quiero hacer este pedido:\n\n${lineas().map(l => `• ${l.q} x ${l.p.nombre}${l.color ? ` (hilo: ${l.color})` : ""}: ${precio(l.p.precio * l.q)}`).join("\n")}\n\nTotal: *${precio(total())}*\nPago: ${$("#pago").value}\nEntrega: ${$("#envio").value}`;
+    const m = `Hola Entretejidas! Quiero hacer este pedido:\n\n${lineas().map(l => `• ${l.q} x ${l.p.nombre}${l.color || l.g ? ` (${[l.color && "hilo: " + l.color, l.g && conPiedra(l.g.n).toLowerCase()].filter(Boolean).join(", ")})` : ""}: ${precio(l.$ * l.q)}`).join("\n")}\n\nTotal: *${precio(total())}*\nPago: ${$("#pago").value}\nEntrega: ${$("#envio").value}`;
     polvo(b); window.open(wa(m), "_blank", "noopener");
   }
 });
@@ -720,7 +802,7 @@ const aparece = new IntersectionObserver(es => es.forEach(e => { if (e.isInterse
 $$(".ver").forEach(e => aparece.observe(e));
 
 /* ---------- Datos en vivo ---------- */
-const todo = () => { pintarTextos(); pintarCatalogo(); pintarOfertas(); contadores(); escena(); };
+const todo = () => { pintarTextos(); pintarHilos(); pintarCatalogo(); pintarOfertas(); contadores(); escena(); };
 todo();
 // Si el servidor no contesta, no dejamos los recuadros vacíos para siempre
 setTimeout(() => { if (prods === null) { prods = []; pintarCatalogo(); pintarOfertas(); prods = null; } }, 12000);

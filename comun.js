@@ -22,6 +22,7 @@ export const GRUPOS = [
     ["barra", "Barra de arriba", "Hecho a mano en Capital, San Juan · Compra mínima {minimo} · Envíos a todo el país"],
     ["lema", "Frase debajo del nombre", "Bosque & Macramé"],
     ["menuCatalogo", "Menú: catálogo", "Catálogo"],
+    ["menuHilos", "Menú: colores de hilo", "Colores"],
     ["menuOfertas", "Menú: ofertas", "Ofertas"],
     ["menuHistoria", "Menú: historia", "Historia"],
     ["menuPiedras", "Menú: piedras", "Piedras"],
@@ -43,6 +44,13 @@ export const GRUPOS = [
     ["catTodas", "Nombre del filtro que muestra todo", "Todas"],
     ["catVacio", "Mensaje cuando no hay productos", "Estamos tejiendo las próximas piezas. Escribinos y te contamos qué hay disponible.", "largo"]
   ]],
+  ["Colores de hilo", [
+    ["hlAntes", "Texto chico de arriba", "Elegí tu color"],
+    ["hlTitulo", "Título", "Nuestros hilos"],
+    ["hlTexto", "Párrafo", "Contamos con una amplia gama de colores para que puedas elegir el que más resuene con vos y tu energía.", "largo"],
+    ["hlBoton", "Botón de WhatsApp", "Quiero algo en este color"],
+    ["hlAviso", "Aviso sobre los colores", "Imágenes ilustrativas. El tono puede variar un poco según la pantalla."]
+  ]],
   ["Ofertas", [
     ["ofAntes", "Texto chico de arriba", "Promos del mes"],
     ["ofTitulo", "Título", "El baúl de las ofertas"],
@@ -59,6 +67,8 @@ export const GRUPOS = [
   ["Piedras y cuidados", [
     ["piAntes", "Piedras: texto chico", "Tesoros del bosque"],
     ["piTitulo", "Piedras: título", "Significado de las piedras"],
+    ["piTexto", "Piedras: párrafo", "Cada piedra tiene su propio valor, por eso el precio de una pieza puede cambiar según la que elijas.", "largo"],
+    ["pdAviso", "Aviso en los productos con piedra a elección", "El precio cambia según la piedra que elijas, porque no todas tienen el mismo valor."],
     ["cuAntes", "Cuidados: texto chico", "Mimos para tus piezas"],
     ["cuTitulo", "Cuidados: título", "Cuidados del macramé"]
   ]],
@@ -93,6 +103,48 @@ export const INICIAL = {
     { id: "especiales", n: "Creaciones especiales" }
   ],
   banners: { hero: "hero.jpg", heroCel: "hero-celular.jpg", ofertas: "agua.jpg", historia: "pieza-perla-2.jpg" },
+  // Carta de hilos: id, nombre, color de referencia y foto
+  hilos: [
+    { id: "blanco", n: "Blanco", c: "#E2D7C2", f: "hilo-blanco.jpg" },
+    { id: "natural", n: "Natural", c: "#D8BEA2", f: "hilo-natural.jpg" },
+    { id: "pistacho", n: "Pistacho", c: "#DFE07A", f: "hilo-pistacho.jpg" },
+    { id: "amarillo", n: "Amarillo", c: "#EAD531", f: "hilo-amarillo.jpg" },
+    { id: "mostaza", n: "Mostaza", c: "#C98E2A", f: "hilo-mostaza.jpg" },
+    { id: "mango", n: "Mango", c: "#EB8F18", f: "hilo-mango.jpg" },
+    { id: "naranja", n: "Naranja", c: "#EE3B23", f: "hilo-naranja.jpg" },
+    { id: "rojo", n: "Rojo", c: "#E3192A", f: "hilo-rojo.jpg" },
+    { id: "fucsia", n: "Fucsia", c: "#C9234C", f: "hilo-fucsia.jpg" },
+    { id: "coral", n: "Coral", c: "#F28B65", f: "hilo-coral.jpg" },
+    { id: "rosa", n: "Rosa bebé", c: "#EEBEB6", f: "hilo-rosa.jpg" },
+    { id: "lila", n: "Lila", c: "#B9AAC6", f: "hilo-lila.jpg" },
+    { id: "violeta", n: "Violeta", c: "#633C79", f: "hilo-violeta.jpg" },
+    { id: "azul-noche", n: "Azul noche", c: "#333A52", f: "hilo-azul-noche.jpg" },
+    { id: "azul-francia", n: "Azul francia", c: "#1C56BF", f: "hilo-azul-francia.jpg" },
+    { id: "turquesa", n: "Turquesa", c: "#149EDB", f: "hilo-turquesa.jpg" },
+    { id: "celeste", n: "Celeste", c: "#AFD8EC", f: "hilo-celeste.jpg" },
+    { id: "aguamarina", n: "Aguamarina", c: "#7DE2D4", f: "hilo-aguamarina.jpg" },
+    { id: "lima", n: "Verde lima", c: "#B5D72A", f: "hilo-lima.jpg" },
+    { id: "limon", n: "Lima limón", c: "#CDED42", f: "hilo-limon.jpg" },
+    { id: "manzana", n: "Verde manzana", c: "#74DE6A", f: "hilo-manzana.jpg" },
+    { id: "bosque", n: "Verde bosque", c: "#5A9266", f: "hilo-bosque.jpg" },
+    { id: "petroleo", n: "Verde petróleo", c: "#1D847F", f: "hilo-petroleo.jpg" },
+    { id: "tostado", n: "Tostado", c: "#B98556", f: "hilo-tostado.jpg" },
+    { id: "terracota", n: "Terracota", c: "#B4623A", f: "hilo-terracota.jpg" },
+    { id: "gris-claro", n: "Gris claro", c: "#BBB8BA", f: "hilo-gris-claro.jpg" },
+    { id: "gris-oscuro", n: "Gris oscuro", c: "#454441", f: "hilo-gris-oscuro.jpg" },
+    { id: "negro", n: "Negro", c: "#1E1E20", f: "hilo-negro.jpg" }
+  ],
+  // Piedras a elección: nombre, color, significado y precio (sin precio no se ofrece en la tienda)
+  gemas: [
+    { id: "onix-blanco", n: "Ónix blanco", c: "#EFEBE0", d: "Asociada a la serenidad y la claridad.", precio: null },
+    { id: "onix-cielo", n: "Ónix cielo", c: "#9CCBD6", d: "Evoca la calma y ayuda a expresar lo que sentís.", precio: null },
+    { id: "marmol-inca", n: "Mármol inca", c: "#B58A6A", d: "Símbolo de fortaleza y conexión con la tierra.", precio: null },
+    { id: "piedra-luna", n: "Piedra luna", c: "#D9DEE8", d: "Vinculada a la intuición y los nuevos comienzos.", precio: null },
+    { id: "onix-negro", n: "Ónix negro", c: "#1F1F22", d: "Un amuleto de protección.", precio: null },
+    { id: "cuarzo-rosa", n: "Cuarzo rosa", c: "#EFB3BC", d: "La piedra del amor, la ternura y el amor propio.", precio: null },
+    { id: "amatista", n: "Amatista", c: "#8457B0", d: "Asociada a la calma, la intuición y el descanso.", precio: null },
+    { id: "cuarzo-blanco", n: "Cuarzo blanco", c: "#F4F4F1", d: "Asociada a la claridad y la energía renovada.", precio: null }
+  ],
   beneficios: [{ t: "Hecho a mano en San Juan" }, { t: "Elegí tu color de hilo" }, { t: "Mínimo {minimo} por pedido" }, { t: "Envíos a todo el país" }],
   tarjetas: [
     { t: "Regalos y combos", d: "Sets listos para regalar y tarjetas de regalo con el monto que elijas." },
@@ -130,6 +182,19 @@ export function completar(guardado) {
   return c;
 }
 
+const plano = s => String(s).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export const hiloPorNombre = (cfg, n) => cfg.hilos.find(h => plano(h.n) === plano(n));
+// Colores que ofrece un producto: los hilos elegidos más los escritos a mano
+export function coloresDe(cfg, p) {
+  const ids = p.todosHilos ? cfg.hilos.map(h => h.id) : p.hilos || [], r = cfg.hilos.filter(h => ids.includes(h.id)).map(h => ({ ...h, foto: p.fotosHilo?.[h.id] }));
+  (p.colores || []).forEach(n => { const h = hiloPorNombre(cfg, n); if (h) { if (!r.some(x => x.id === h.id)) r.push({ ...h }); } else r.push({ n }); });
+  return r;
+}
+
+// Piedras que se pueden elegir en un producto (solo las que tienen precio cargado)
+export const llevaPiedra = p => !!(p.todasPiedras || p.piedras?.length);
+export const piedrasDe = (cfg, p) => cfg.gemas.filter(g => g.n && typeof g.precio === "number" && (p.todasPiedras || p.piedras?.includes(g.id))).map(g => ({ ...g, foto: p.fotosPiedra?.[g.id] }));
+
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 export const precio = n => "$" + Number(n || 0).toLocaleString("es-AR");
 export const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -141,7 +206,7 @@ export const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(
 const memo = new Map();
 export function urlFoto(ref, grande = false) {
   if (!ref) return Promise.resolve("");
-  if (!ref.startsWith("db:")) return Promise.resolve(!grande && /^pieza-[^/]+\.jpg$/.test(ref) ? ref.replace(/\.jpg$/, "-mini.jpg") : ref);
+  if (!ref.startsWith("db:")) return Promise.resolve(!grande && /^(pieza|hilo)-[^/]+\.jpg$/.test(ref) ? ref.replace(/\.jpg$/, "-mini.jpg") : ref);
   const id = ref.slice(3) + (grande ? "-g" : "");
   if (!memo.has(id)) {
     const d = doc(db, "fotos", id);
